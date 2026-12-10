@@ -1,0 +1,102 @@
+import type { ServiceDiagramType } from '../data/services';
+
+interface ServiceDiagramProps {
+  type: ServiceDiagramType;
+}
+
+/**
+ * Minimal architectural monochrome schematic for each DaniPih Studio service card.
+ * Pure vector geometry on #0B0B0B/#151515 with hairline #292929/#FFFFFF strokes.
+ */
+export function ServiceDiagram({ type }: ServiceDiagramProps) {
+  return (
+    <div
+      className="relative h-32 w-full overflow-hidden rounded-lg border border-[#292929] bg-[#0B0B0B] p-4 flex items-center justify-center"
+      aria-hidden="true"
+    >
+      {type === 'web-architecture' && (
+        <svg viewBox="0 0 320 100" className="h-full w-full max-w-[300px]" fill="none">
+          <rect x="12" y="10" width="296" height="80" rx="4" stroke="#292929" strokeWidth="1.25" />
+          <line x1="12" y1="26" x2="308" y2="26" stroke="#292929" strokeWidth="1" />
+          <rect x="24" y="16" width="28" height="4" rx="1" fill="#777777" />
+          <rect x="236" y="16" width="16" height="4" rx="1" fill="#444444" />
+          <rect x="258" y="16" width="16" height="4" rx="1" fill="#444444" />
+          <rect x="280" y="16" width="18" height="4" rx="1" fill="#FFFFFF" />
+          <rect x="24" y="38" width="120" height="8" rx="1" fill="#FFFFFF" fillOpacity="0.9" />
+          <rect x="24" y="52" width="96" height="4" rx="1" fill="#777777" />
+          <rect x="24" y="61" width="76" height="4" rx="1" fill="#444444" />
+          <rect x="24" y="72" width="44" height="10" rx="2" fill="#FFFFFF" />
+          <rect x="166" y="36" width="130" height="46" rx="2" stroke="#3A3A3A" strokeWidth="1" fill="#151515" />
+          <line x1="166" y1="82" x2="296" y2="36" stroke="#292929" strokeWidth="1" />
+          <rect x="190" y="48" width="82" height="22" stroke="#777777" strokeWidth="1" />
+        </svg>
+      )}
+
+      {type === 'uiux-grid' && (
+        <svg viewBox="0 0 320 100" className="h-full w-full max-w-[300px]" fill="none">
+          {[20, 68, 116, 164, 212, 260].map((x) => (
+            <rect
+              key={x}
+              x={x}
+              y="10"
+              width="36"
+              height="80"
+              fill="#151515"
+              stroke="#242424"
+              strokeWidth="1"
+            />
+          ))}
+          <rect x="20" y="22" width="132" height="24" rx="2" fill="#222222" stroke="#555555" strokeWidth="1" />
+          <rect x="164" y="22" width="132" height="56" rx="2" fill="#151515" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1" />
+          <rect x="20" y="54" width="60" height="24" rx="2" fill="#151515" stroke="#3A3A3A" strokeWidth="1" />
+          <rect x="92" y="54" width="60" height="24" rx="2" fill="#151515" stroke="#3A3A3A" strokeWidth="1" />
+          <line x1="180" y1="40" x2="262" y2="40" stroke="#FFFFFF" strokeWidth="1.5" />
+          <line x1="180" y1="52" x2="244" y2="52" stroke="#777777" strokeWidth="1.25" />
+          <line x1="180" y1="62" x2="226" y2="62" stroke="#444444" strokeWidth="1.25" />
+        </svg>
+      )}
+
+      {type === 'brand-geometry' && (
+        <svg viewBox="0 0 240 100" className="h-full w-full max-w-[230px]" fill="none">
+          <line x1="20" y1="50" x2="220" y2="50" stroke="#242424" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="120" y1="8" x2="120" y2="92" stroke="#242424" strokeWidth="1" strokeDasharray="3 3" />
+          <circle cx="120" cy="50" r="36" stroke="#3A3A3A" strokeWidth="1" />
+          <rect x="84" y="14" width="72" height="72" stroke="#292929" strokeWidth="1" />
+          <path d="M98 38L116 70L142 28" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="square" />
+          <line x1="124" y1="70" x2="148" y2="30" stroke="#777777" strokeWidth="1.25" />
+          <circle cx="98" cy="38" r="2.5" fill="#FFFFFF" />
+          <circle cx="142" cy="28" r="2.5" fill="#FFFFFF" />
+        </svg>
+      )}
+
+      {type === 'ai-pipeline' && (
+        <svg viewBox="0 0 240 100" className="h-full w-full max-w-[230px]" fill="none">
+          <rect x="14" y="34" width="46" height="32" rx="2" fill="#151515" stroke="#444444" strokeWidth="1" />
+          <rect x="97" y="26" width="46" height="48" rx="2" fill="#222222" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="1.25" />
+          <rect x="180" y="34" width="46" height="32" rx="2" fill="#151515" stroke="#444444" strokeWidth="1" />
+          <line x1="60" y1="50" x2="97" y2="50" stroke="#777777" strokeWidth="1.25" />
+          <line x1="143" y1="50" x2="180" y2="50" stroke="#FFFFFF" strokeWidth="1.25" />
+          <rect x="24" y="46" width="26" height="3" fill="#777777" />
+          <rect x="24" y="53" width="18" height="3" fill="#444444" />
+          <rect x="107" y="40" width="26" height="3" fill="#FFFFFF" />
+          <rect x="107" y="48" width="20" height="3" fill="#B8B8B8" />
+          <rect x="107" y="56" width="26" height="3" fill="#777777" />
+          <rect x="190" y="48" width="26" height="4" fill="#FFFFFF" />
+        </svg>
+      )}
+
+      {type === 'digital-product' && (
+        <svg viewBox="0 0 240 100" className="h-full w-full max-w-[230px]" fill="none">
+          <rect x="30" y="14" width="106" height="72" rx="3" fill="#151515" stroke="#3A3A3A" strokeWidth="1" />
+          <rect x="104" y="26" width="106" height="60" rx="3" fill="#0B0B0B" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="1.25" />
+          <rect x="42" y="26" width="48" height="5" fill="#555555" />
+          <rect x="42" y="37" width="34" height="3" fill="#333333" />
+          <rect x="118" y="40" width="54" height="5" fill="#FFFFFF" />
+          <rect x="118" y="51" width="78" height="3" fill="#777777" />
+          <rect x="118" y="60" width="60" height="3" fill="#444444" />
+          <rect x="118" y="70" width="32" height="7" rx="1" fill="#FFFFFF" />
+        </svg>
+      )}
+    </div>
+  );
+}

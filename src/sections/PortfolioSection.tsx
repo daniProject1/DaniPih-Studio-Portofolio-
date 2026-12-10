@@ -1,0 +1,227 @@
+import { useMemo, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import {
+  CLASSIFICATION_GUIDE,
+  PORTFOLIO_CATEGORIES,
+  PORTFOLIO_ITEMS,
+  type PortfolioCategory,
+  type PortfolioItem,
+} from '../data/portfolio';
+import {
+  filterPortfolioItems,
+  getPortfolioCategoryCounts,
+} from '../utils/portfolioFilter';
+import { ResilientImage } from '../components/ResilientImage';
+import { SplitHeading } from '../components/SplitHeading';
+
+interface PortfolioSectionProps {
+  onSelectPortfolioItem: (item: PortfolioItem) => void;
+}
+
+export function PortfolioSection({
+  onSelectPortfolioItem,
+}: PortfolioSectionProps) {
+  const [activeCategory, setActiveCategory] =
+    useState<PortfolioCategory>('Semua');
+
+  const categoryCounts = useMemo(
+    () => getPortfolioCategoryCounts(PORTFOLIO_ITEMS, PORTFOLIO_CATEGORIES),
+    []
+  );
+
+  const visibleItems = useMemo(
+    () => filterPortfolioItems(PORTFOLIO_ITEMS, activeCategory),
+    [activeCategory]
+  );
+
+  return (
+    <section
+      id="portfolio"
+      aria-labelledby="portfolio-heading"
+      className="border-b border-[#292929] bg-[#151515] py-20 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="flex flex-col gap-6 border-b border-[#292929] pb-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <p className="text-sm font-medium text-[#949494]">
+              Portofolio &amp; Studi Studio
+            </p>
+            <SplitHeading
+              as="h2"
+              id="portfolio-heading"
+              text="Bukti di atas klaim. Setiap karya diberi label secara transparan."
+              className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl"
+            />
+            <p className="mt-3 text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
+              Kami membedakan secara jelas antara proyek studio yang selesai,
+              eksperimen internal, konsep demo, dan konsep desain yang belum
+              dibangun—tanpa mengarang klien atau testimoni palsu.
+            </p>
+          </div>
+
+          {/* Kontrol Filter Kategori Sisi Klien */}
+          <div
+            role="group"
+            aria-label="Filter portofolio berdasarkan kategori"
+            className="flex flex-wrap items-center gap-2 lg:flex-nowrap shrink-0"
+          >
+            {PORTFOLIO_CATEGORIES.map((category) => {
+              const isSelected = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setActiveCategory(category)}
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3.5 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                    isSelected
+                      ? 'border-white bg-white text-[#0B0B0B]'
+                      : 'border-[#292929] bg-[#0B0B0B] text-[#B8B8B8] hover:border-[#4A4A4A] hover:text-white'
+                  }`}
+                >
+                  <span>{category}</span>
+                  <span
+                    className={`text-xs tabular-nums ${
+                      isSelected ? 'text-[#444444]' : 'text-[#777777]'
+                    }`}
+                  >
+                    {categoryCounts[category]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Keterangan Klasifikasi Transparan */}
+        <div className="mt-6 grid grid-cols-1 gap-4 border-b border-[#292929] pb-8 sm:grid-cols-2 lg:grid-cols-4">
+          {CLASSIFICATION_GUIDE.map((entry) => (
+            <div key={entry.label} className="text-xs">
+              <p className="font-semibold text-white">{entry.label}</p>
+              <p className="mt-1 leading-relaxed text-[#949494]">
+                {entry.meaning}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Grid Portofolio dengan Motion Card Entrance & Hover */}
+        <div
+          data-testid="portfolio-grid"
+          data-active-category={activeCategory}
+          aria-live="polite"
+          className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2"
+        >
+          {visibleItems.length === 0 ? (
+            <div className="col-span-full rounded-lg border border-[#292929] bg-[#0B0B0B] p-10 text-center">
+              <p className="text-base font-medium text-white">
+                Belum ada entri untuk kategori yang dipilih.
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveCategory('Semua')}
+                className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-md bg-white px-5 py-2.5 text-sm font-medium text-[#0B0B0B] transition-colors duration-150 hover:bg-[#E5E5E5]"
+              >
+                Tampilkan Semua Karya
+              </button>
+            </div>
+          ) : (
+            visibleItems.map((item, index) => {
+              const isDarkLogoPlate =
+                item.imageStyle === 'logo-plate' &&
+                item.imageUrl.includes('07-versi-gelap');
+
+              return (
+                <motion.article
+                  key={`${activeCategory}-${item.id}`}
+                  data-testid="portfolio-card"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  whileHover={{
+                    y: -4,
+                    transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                  transition={{
+                    duration: 0.44,
+                    delay: index * 0.05,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="group flex flex-col overflow-hidden rounded-lg border border-[#292929] bg-[#0B0B0B] transition-colors duration-200 hover:border-[#4A4A4A]"
+                >
+                  <div className="relative overflow-hidden border-b border-[#292929]">
+                    {item.imageStyle === 'logo-plate' ? (
+                      <div
+                        className={`flex aspect-video w-full items-center justify-center p-8 transition-transform duration-300 group-hover:scale-[1.02] ${
+                          isDarkLogoPlate ? 'bg-[#0B0B0B]' : 'bg-[#EDEDED]'
+                        }`}
+                      >
+                        <ResilientImage
+                          src={item.imageUrl}
+                          alt={item.imageAlt}
+                          fallbackLabel={item.title}
+                          className={`max-h-40 w-auto object-contain ${
+                            isDarkLogoPlate
+                              ? 'danipih-logo-dark-blend'
+                              : 'mix-blend-multiply'
+                          }`}
+                        />
+                      </div>
+                    ) : (
+                      <ResilientImage
+                        src={item.imageUrl}
+                        alt={item.imageAlt}
+                        fallbackLabel={item.title}
+                        className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#949494] tabular-nums">
+                        <span className="text-white">{item.classification}</span>
+                        <span aria-hidden="true" className="text-[#444444]">
+                          ·
+                        </span>
+                        <span>{item.category}</span>
+                        <span aria-hidden="true" className="text-[#444444]">
+                          ·
+                        </span>
+                        <span>{item.year}</span>
+                      </div>
+
+                      <h3 className="mt-3 text-xl font-semibold tracking-tight text-white">
+                        {item.title}
+                      </h3>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#B8B8B8]">
+                        {item.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#222222] pt-4">
+                      <span className="text-xs text-[#949494] truncate">
+                        {item.scopeNote}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onSelectPortfolioItem(item)}
+                        aria-label={`Lihat detail untuk ${item.title}`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#B8B8B8]"
+                      >
+                        <span>Lihat detail</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

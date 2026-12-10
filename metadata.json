@@ -1,0 +1,6 @@
+{
+  "name": "DaniPih Studio",
+  "description": "Human-led. AI-powered. Built for the future. DaniPih Studio is an AI-powered digital agency and product studio focused on modern solutions, design, and technology.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
