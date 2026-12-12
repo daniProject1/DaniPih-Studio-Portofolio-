@@ -119,9 +119,7 @@ export default function App() {
           <ContactSection preselectedService={contactService} />
         </main>
 
-        <FooterSection
-          onSelectService={(service) => setSelectedService(service)}
-        />
+        <FooterSection />
 
         <ServiceModal
           service={selectedService}

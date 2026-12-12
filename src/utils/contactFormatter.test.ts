@@ -37,17 +37,17 @@ test('buildMailtoUrl mengodekan email resmi Founder, subjek, dan isi pesan', () 
     service: 'Desain UI/UX',
     message: 'Kami membutuhkan sistem desain antarmuka mode gelap untuk aplikasi web.',
   });
-  assert.ok(url.startsWith('mailto:daniproject110%40gmail.com?subject='));
+  assert.ok(url.startsWith('mailto:daniproject110@gmail.com?subject='));
   assert.ok(url.includes('Desain%20UI%2FUX'));
   assert.ok(url.includes('Nadia%20Pratama'));
 });
 
 test('buildWhatsAppUrl membentuk tautan wa.me nomor resmi Founder dengan tepat', () => {
-  const withFounderPhone = buildWhatsAppUrl('6283133650323');
-  assert.ok(withFounderPhone.startsWith('https://wa.me/6283133650323?text='));
+  const withFounderPhone = buildWhatsAppUrl('6285177163805');
+  assert.ok(withFounderPhone.startsWith('https://wa.me/6285177163805?text='));
 
-  const withFormattedPhone = buildWhatsAppUrl('+62 831-3365-0323');
-  assert.ok(withFormattedPhone.startsWith('https://wa.me/6283133650323?text='));
+  const withFormattedPhone = buildWhatsAppUrl('+62 851-7716-3805');
+  assert.ok(withFormattedPhone.startsWith('https://wa.me/6285177163805?text='));
 });
 
 test('formatBriefText menghasilkan ringkasan berbahasa Indonesia yang terstruktur', () => {

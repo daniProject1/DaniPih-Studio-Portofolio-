@@ -4,7 +4,6 @@ import {
   Check,
   Copy,
   Mail,
-  MessageSquare,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CONTACT_CONFIG } from '../data/contact';
@@ -24,6 +23,24 @@ interface ContactSectionProps {
   preselectedService: string;
 }
 
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.91 9.87Zm5.43-7.42c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"
+      />
+    </svg>
+  );
+}
+
 export function ContactSection({ preselectedService }: ContactSectionProps) {
   const [formState, setFormState] = useState<ContactBriefInput>({
     name: '',
@@ -35,7 +52,6 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
   const [preparedBrief, setPreparedBrief] = useState<ContactBriefInput | null>(
     null
   );
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedBrief, setCopiedBrief] = useState(false);
 
   useEffect(() => {
@@ -47,16 +63,6 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
   const directMailto = buildMailtoUrl(CONTACT_CONFIG.emailAddress);
   const directWhatsApp = buildWhatsAppUrl(CONTACT_CONFIG.whatsappNumber);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_CONFIG.emailAddress);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2200);
-    } catch {
-      setCopiedEmail(false);
-    }
-  };
 
   const handleCopyBrief = async () => {
     if (!preparedBrief) return;
@@ -106,7 +112,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 atau Email, atau siapkan ringkasan proyek di samping.
               </p>
 
-              {/* Kartu Kontak Langsung (Hanya WhatsApp & Email) */}
+              {/* Kartu Kontak Langsung (Hanya WhatsApp & Email tanpa menampilkan nomor/email) */}
               <div className="mt-8 space-y-4">
                 <motion.a
                   href={directWhatsApp}
@@ -116,22 +122,22 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   whileHover={{ y: -3, transition: { duration: 0.18 } }}
                   className="group block rounded-lg border border-[#292929] bg-[#151515] p-5 transition-colors duration-150 hover:border-[#4A4A4A] hover:bg-[#1A1A1A]"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#0B0B0B] text-white">
-                        <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#0B0B0B] text-white transition-colors duration-150 group-hover:border-[#4A4A4A]">
+                        <WhatsAppIcon className="h-5 w-5" />
                       </div>
                       <div>
                         <p className="text-xs font-medium text-[#949494]">
                           WhatsApp
                         </p>
-                        <p className="mt-0.5 text-sm font-semibold text-white tabular-nums">
-                          {CONTACT_CONFIG.whatsappFormattedDisplay}
+                        <p className="mt-0.5 text-base font-semibold tracking-tight text-white">
+                          {CONTACT_CONFIG.whatsappUsername}
                         </p>
                       </div>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 text-[#949494] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                      className="h-4 w-4 shrink-0 text-[#949494] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
                       aria-hidden="true"
                     />
                   </div>
@@ -140,50 +146,35 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   </p>
                 </motion.a>
 
-                <motion.div
+                <motion.a
+                  href={directMailto}
+                  aria-label="Kirim email ke DaniPih Studio"
                   whileHover={{ y: -3, transition: { duration: 0.18 } }}
-                  className="rounded-lg border border-[#292929] bg-[#151515] p-5 transition-colors duration-150 hover:border-[#4A4A4A]"
+                  className="group block rounded-lg border border-[#292929] bg-[#151515] p-5 transition-colors duration-150 hover:border-[#4A4A4A] hover:bg-[#1A1A1A]"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#0B0B0B] text-white">
-                        <Mail className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#0B0B0B] text-white transition-colors duration-150 group-hover:border-[#4A4A4A]">
+                        <Mail className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div>
                         <p className="text-xs font-medium text-[#949494]">
                           Email
                         </p>
-                        <a
-                          href={directMailto}
-                          className="mt-0.5 block text-sm font-semibold text-white hover:underline break-all"
-                        >
-                          {CONTACT_CONFIG.emailAddress}
-                        </a>
+                        <p className="mt-0.5 text-base font-semibold tracking-tight text-white">
+                          {CONTACT_CONFIG.emailDisplayLabel}
+                        </p>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      aria-label="Salin alamat email studio"
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#292929] bg-[#0B0B0B] px-3 py-1.5 text-xs font-medium text-[#B8B8B8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#4A4A4A] hover:text-white"
-                    >
-                      {copiedEmail ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-                          <span className="text-white">Tersalin</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Salin</span>
-                        </>
-                      )}
-                    </button>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-[#949494] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                      aria-hidden="true"
+                    />
                   </div>
                   <p className="mt-3 text-xs text-[#949494]">
                     {CONTACT_CONFIG.emailDisplayNote}
                   </p>
-                </motion.div>
+                </motion.a>
               </div>
             </div>
           </div>
@@ -229,7 +220,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-medium text-[#0B0B0B] whitespace-nowrap transition-colors duration-150 hover:bg-[#E5E5E5]"
                     >
-                      <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                      <WhatsAppIcon className="h-4 w-4" />
                       <span>Kirim via WhatsApp</span>
                     </a>
                     <a

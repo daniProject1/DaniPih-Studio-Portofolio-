@@ -12,7 +12,7 @@ Website profil perusahaan satu halaman bergaya **Dark Premium / Modern Corporate
   - **Motion** (`MotionCard`, `Reveal`, Modal): Animasi masuk kartu dan efek hover halus.
   - **Lenis Smooth Scroll** (`useLenisSmoothScroll`): Guliran halaman lembut yang tersinkronisasi dengan `gsap.ticker` dan `ScrollTrigger`, otomatis berhenti saat modal terbuka dan menghormati `prefers-reduced-motion`.
 - **Kontak Langsung Resmi**:
-  - WhatsApp: `+62 831-3365-0323` (`https://wa.me/6283133650323`)
+  - WhatsApp: `+62 851-7716-3805` (`https://wa.me/6285177163805`)
   - Email: `daniproject110@gmail.com`
   - Terpusat di `src/data/contact.ts`.
 

@@ -58,7 +58,7 @@ export function buildMailtoUrl(recipientEmail: string, input?: ContactBriefInput
     ? formatBriefText(input)
     : 'Halo DaniPih Studio,\n\nSaya ingin berdiskusi mengenai rencana proyek digital bersama tim Anda.\n';
 
-  return `mailto:${encodeURIComponent(recipientEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${recipientEmail.trim()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function buildWhatsAppUrl(phoneDigits: string, input?: ContactBriefInput): string {
