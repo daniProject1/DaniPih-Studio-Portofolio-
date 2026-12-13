@@ -1,6 +1,7 @@
 import { WHY_DANIPIH } from '../data/siteContent';
 import { SplitHeading } from '../components/SplitHeading';
 import { Reveal } from '../components/Reveal';
+import { LottieIllustration } from '../components/LottieIllustration';
 
 export function WhyDanipihSection() {
   return (
@@ -27,10 +28,25 @@ export function WhyDanipihSection() {
               className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]"
             />
           </div>
-          <p className="text-sm leading-relaxed text-ink-secondary lg:col-span-5 lg:pl-6">
-            Bagaimana studio kami menerjemahkan filosofi menjadi praktik desain
-            dan rekayasa sehari-hari — tanpa klaim berlebihan dan selalu terukur.
-          </p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:col-span-5 lg:pl-6">
+            <p className="text-sm leading-relaxed text-ink-secondary">
+              Bagaimana studio kami menerjemahkan filosofi menjadi praktik desain
+              dan rekayasa sehari-hari — tanpa klaim berlebihan dan selalu terukur.
+            </p>
+            <div className="h-16 w-28 shrink-0 rounded-md border border-hairline bg-surface">
+              <LottieIllustration
+                assetId="why-precision"
+                className="h-full w-full p-1"
+                fallback={
+                  <svg viewBox="0 0 100 50" className="h-full w-full" fill="none">
+                    <circle cx="50" cy="25" r="16" stroke="var(--text-subtle)" strokeWidth="1" strokeDasharray="3 3" />
+                    <circle cx="50" cy="25" r="8" stroke="var(--text-primary)" strokeWidth="1.2" />
+                    <circle cx="50" cy="25" r="2" fill="var(--text-primary)" />
+                  </svg>
+                }
+              />
+            </div>
+          </div>
         </div>
 
         {/* Matriks Arsitektural 2x3 dengan Hairline Grid & Tipografi Monolitik */}

@@ -6,6 +6,9 @@ interface ResilientImageProps {
   alt: string;
   className?: string;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
   fallbackLabel?: string;
 }
 
@@ -14,6 +17,9 @@ export function ResilientImage({
   alt,
   className = '',
   loading = 'lazy',
+  fetchPriority,
+  width,
+  height,
   fallbackLabel = 'Visual DaniPih Studio',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -37,7 +43,10 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
       loading={loading}
+      fetchPriority={fetchPriority}
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

@@ -1,19 +1,14 @@
 import type { ServiceDiagramType } from '../data/services';
+import { SERVICE_DIAGRAM_TO_LOTTIE_ID } from '../data/lottieAssets';
+import { LottieIllustration } from './LottieIllustration';
 
 interface ServiceDiagramProps {
   type: ServiceDiagramType;
 }
 
-/**
- * Minimal architectural monochrome schematic for each DaniPih Studio service card.
- * Uses CSS variables so strokes and surfaces adapt cleanly between Dark and Light Mode.
- */
-export function ServiceDiagram({ type }: ServiceDiagramProps) {
+function StaticServiceSchematic({ type }: ServiceDiagramProps) {
   return (
-    <div
-      className="relative h-32 w-full overflow-hidden rounded-lg border border-hairline bg-canvas p-4 flex items-center justify-center"
-      aria-hidden="true"
-    >
+    <div className="flex h-full w-full items-center justify-center p-4">
       {type === 'web-architecture' && (
         <svg viewBox="0 0 320 100" className="h-full w-full max-w-[300px]" fill="none">
           <rect x="12" y="10" width="296" height="80" rx="4" stroke="var(--border-hairline)" strokeWidth="1.25" />
@@ -97,6 +92,28 @@ export function ServiceDiagram({ type }: ServiceDiagramProps) {
           <rect x="118" y="70" width="32" height="7" rx="1" fill="var(--text-primary)" />
         </svg>
       )}
+    </div>
+  );
+}
+
+/**
+ * Monochrome animated Lottie illustration for each of the 5 DaniPih Studio core services,
+ * backed by a crisp architectural SVG fallback for instant first-paint, reduced motion, or error safety.
+ */
+export function ServiceDiagram({ type }: ServiceDiagramProps) {
+  const lottieAssetId = SERVICE_DIAGRAM_TO_LOTTIE_ID[type];
+
+  return (
+    <div
+      className="relative h-32 w-full overflow-hidden rounded-lg border border-hairline bg-canvas"
+      aria-hidden="true"
+    >
+      <LottieIllustration
+        assetId={lottieAssetId}
+        className="h-full w-full p-2"
+        canvasClassName="h-full w-full max-w-[300px]"
+        fallback={<StaticServiceSchematic type={type} />}
+      />
     </div>
   );
 }

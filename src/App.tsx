@@ -28,6 +28,7 @@ import {
 import type { ServiceItem } from './data/services';
 import type { PortfolioItem } from './data/portfolio';
 import type { ProductItem } from './types/product';
+import { SEO_CONFIG } from './data/seoConfig';
 
 const SECTION_IDS = [
   'home',
@@ -281,6 +282,26 @@ export default function App() {
   }, [navigate]);
 
   const onAdminRoute = isAdminPath(pathname);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.title = onAdminRoute
+      ? SEO_CONFIG.adminTitle
+      : SEO_CONFIG.homepageTitle;
+
+    let robotsMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="robots"]'
+    );
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute(
+      'content',
+      onAdminRoute ? SEO_CONFIG.robotsAdmin : SEO_CONFIG.robotsPublic
+    );
+  }, [onAdminRoute]);
 
   return (
     <ErrorBoundary>

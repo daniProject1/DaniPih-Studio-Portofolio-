@@ -4,6 +4,7 @@ import { BrandLogo } from '../components/BrandLogo';
 import { Reveal } from '../components/Reveal';
 import { SplitHeading } from '../components/SplitHeading';
 import { ResilientImage } from '../components/ResilientImage';
+import { LottieIllustration } from '../components/LottieIllustration';
 
 export function AboutSection() {
   return (
@@ -70,13 +71,29 @@ export function AboutSection() {
             </Reveal>
 
             <Reveal delay={0.1} className="space-y-6">
-              <div>
-                <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
-                  {ABOUT_CONTENT.approachTitle}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                  {ABOUT_CONTENT.approachBody}
-                </p>
+              <div className="overflow-hidden rounded-lg border border-hairline bg-canvas">
+                <div className="h-24 w-full border-b border-hairline bg-surface/80 px-4">
+                  <LottieIllustration
+                    assetId="about-human-ai"
+                    className="h-full w-full"
+                    canvasClassName="h-full w-full max-w-[220px]"
+                    fallback={
+                      <svg viewBox="0 0 120 70" className="h-full w-full max-w-[160px] p-2" fill="none">
+                        <circle cx="48" cy="35" r="22" stroke="var(--text-subtle)" strokeWidth="1" />
+                        <circle cx="72" cy="35" r="22" stroke="var(--text-subtle)" strokeWidth="1" strokeDasharray="3 3" />
+                        <rect x="52" y="27" width="16" height="16" transform="rotate(45 60 35)" stroke="var(--text-primary)" strokeWidth="1.25" />
+                      </svg>
+                    }
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+                    {ABOUT_CONTENT.approachTitle}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                    {ABOUT_CONTENT.approachBody}
+                  </p>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 gap-6 border-t border-hairline pt-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">

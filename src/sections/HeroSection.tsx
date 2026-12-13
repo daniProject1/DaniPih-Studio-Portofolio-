@@ -5,6 +5,7 @@ import { BRAND_INFO } from '../data/siteContent';
 import { BrandLogo } from '../components/BrandLogo';
 import { SplitHeading } from '../components/SplitHeading';
 import { ResilientImage } from '../components/ResilientImage';
+import { VantaNetBackground } from '../components/VantaNetBackground';
 
 const STUDIO_PILLARS = [
   {
@@ -34,21 +35,24 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden border-b border-hairline bg-canvas"
     >
-      {/* Latar Arsitektural Monokrom: Grid Halus + Pencahayaan Putih Subtil */}
+      {/* Latar Jaringan Digital Monokrom Interaktif (Vanta.js NET) Khusus Hero */}
+      <VantaNetBackground className="z-0" />
+
+      {/* Lapisan Grid Arsitektural & Pencahayaan Putih Subtil di Atas Canvas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 monolith-grid-bg [mask-image:radial-gradient(ellipse_78%_68%_at_50%_18%,black_30%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 z-[1] monolith-grid-bg opacity-45 [mask-image:radial-gradient(ellipse_78%_68%_at_50%_18%,black_30%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 monolith-spotlight"
+        className="pointer-events-none absolute inset-0 z-[1] monolith-spotlight"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 monolith-spotlight-side"
+        className="pointer-events-none absolute inset-0 z-[1] monolith-spotlight-side"
       />
 
-      <div className="relative mx-auto max-w-[1200px] px-5 pt-16 pb-18 sm:px-8 sm:pt-22 sm:pb-24 lg:pt-24 lg:pb-28">
+      <div className="relative z-10 mx-auto max-w-[1200px] px-5 pt-16 pb-18 sm:px-8 sm:pt-22 sm:pb-24 lg:pt-24 lg:pb-28">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Kolom Kiri (7 Col): Tipografi Editorial Berani + Tagline + CTA */}
           <div className="flex flex-col justify-center lg:col-span-7">
@@ -122,6 +126,10 @@ export function HeroSection() {
                 <ResilientImage
                   src={heroMonolithImg}
                   alt="Struktur arsitektur 3D monokrom gelap DaniPih Studio dengan pencahayaan putih subtil"
+                  loading="eager"
+                  fetchPriority="high"
+                  width={1200}
+                  height={825}
                   fallbackLabel="DaniPih Studio"
                   className="h-full w-full object-cover object-center"
                 />

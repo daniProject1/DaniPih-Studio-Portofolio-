@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, AnimatePresence } from 'motion/react';
 import { PROCESS_STAGES } from '../data/process';
 import { SplitHeading } from '../components/SplitHeading';
+import { LottieIllustration } from '../components/LottieIllustration';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -173,14 +174,30 @@ export function ProcessSection() {
               className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]"
             />
           </div>
-          <div className="space-y-2.5 lg:col-span-5 lg:pl-6">
+          <div className="space-y-3 lg:col-span-5 lg:pl-6">
             <p className="text-sm leading-relaxed text-ink-secondary">
               Setiap tahapan memiliki gerbang peninjauan manusia agar mutu visual,
               aksesibilitas, dan arsitektur teknis tetap selaras.
             </p>
-            <p className="font-mono text-xs text-ink-subtle tabular-nums">
-              Progres aktif: {activeStage.step} / 07 · {activeStage.title}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-hairline bg-canvas px-3.5 py-2">
+              <p className="font-mono text-xs text-ink-subtle tabular-nums">
+                Progres aktif: {activeStage.step} / 07 · {activeStage.title}
+              </p>
+              <div className="h-8 w-36 shrink-0">
+                <LottieIllustration
+                  assetId="process-flow"
+                  className="h-full w-full"
+                  fallback={
+                    <svg viewBox="0 0 140 28" className="h-full w-full" fill="none">
+                      <line x1="12" y1="14" x2="128" y2="14" stroke="var(--border-strong)" strokeWidth="1" />
+                      {[12, 31, 50, 70, 90, 109, 128].map((cx) => (
+                        <circle key={cx} cx={cx} cy="14" r="3" fill="var(--bg-surface)" stroke="var(--text-primary)" strokeWidth="1" />
+                      ))}
+                    </svg>
+                  }
+                />
+              </div>
+            </div>
           </div>
         </div>
 
