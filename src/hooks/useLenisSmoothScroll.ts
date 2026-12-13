@@ -61,7 +61,28 @@ export function useLenisSmoothScroll(isLocked: boolean) {
 
     document.addEventListener('click', handleAnchorClick);
 
+    let refreshTimer: number | null = null;
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            if (refreshTimer !== null) {
+              window.clearTimeout(refreshTimer);
+            }
+            refreshTimer = window.setTimeout(() => {
+              ScrollTrigger.refresh();
+            }, 120);
+          })
+        : null;
+
+    if (resizeObserver && document.body) {
+      resizeObserver.observe(document.body);
+    }
+
     return () => {
+      if (refreshTimer !== null) {
+        window.clearTimeout(refreshTimer);
+      }
+      resizeObserver?.disconnect();
       document.removeEventListener('click', handleAnchorClick);
       gsap.ticker.remove(tickerCallback);
       lenis.off('scroll', handleScroll);

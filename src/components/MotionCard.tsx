@@ -25,15 +25,15 @@ export function MotionCard({
   return (
     <Component
       data-testid={testId}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px 60px 0px' }}
       whileHover={{
         y: -4,
         transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] },
       }}
       transition={{
-        duration: 0.48,
+        duration: 0.42,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}
