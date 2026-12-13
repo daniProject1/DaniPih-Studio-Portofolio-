@@ -15,20 +15,24 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-b border-hairline bg-canvas py-20 transition-colors duration-150 sm:py-24 lg:py-28"
+      className="relative border-b border-hairline bg-surface py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Kolom Kiri: Pengantar & CTA Langsung */}
           <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-ink-subtle">
-              FAQ · Pertanyaan Umum
+            <p className="text-xs font-medium tracking-[0.14em] text-ink-subtle">
+              FAQ
+              <span aria-hidden="true" className="mx-2 text-ink-muted">
+                ·
+              </span>
+              Pertanyaan Umum
             </p>
             <SplitHeading
               as="h2"
               id="faq-heading"
               text="Jawaban jelas sebelum kita mulai bekerja sama."
-              className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl"
+              className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl"
             />
             <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
               Ringkasan pertanyaan yang paling sering diajukan mengenai layanan,
@@ -36,17 +40,21 @@ export function FaqSection() {
               pengiriman di DaniPih Studio.
             </p>
 
-            <div className="mt-8 rounded-lg border border-hairline bg-surface p-5">
-              <p className="text-xs font-medium text-ink">
+            <div className="relative mt-8 overflow-hidden rounded-lg border border-hairline bg-canvas p-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px monolith-top-beam"
+              />
+              <p className="text-sm font-semibold text-ink">
                 Masih ada pertanyaan spesifik?
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+              <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                 Ceritakan kebutuhan proyek Anda secara singkat dan tim kami akan
                 membantu merumuskan langkah awal yang paling praktis.
               </p>
               <a
                 href="#contact"
-                className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-ink underline-offset-4 hover:underline"
+                className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-hairline bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:border-hairline-strong hover:bg-elevated"
               >
                 <span>Hubungi DaniPih Studio</span>
                 <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -74,7 +82,7 @@ export function FaqSection() {
                         className="group flex w-full items-start justify-between gap-4 py-5 text-left transition-colors duration-150 focus-visible:outline-none"
                       >
                         <span className="flex items-start gap-4">
-                          <span className="mt-0.5 font-display text-xs font-semibold text-ink-subtle tabular-nums">
+                          <span className="mt-1 font-mono text-xs font-medium text-ink-subtle tabular-nums">
                             {item.number}
                           </span>
                           <span className="text-base font-semibold tracking-tight text-ink transition-colors duration-150 group-hover:text-ink-secondary sm:text-lg">
@@ -87,7 +95,7 @@ export function FaqSection() {
                           className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors duration-150 ${
                             isOpen
                               ? 'border-ink bg-accent-solid text-accent-contrast'
-                              : 'border-hairline bg-surface text-ink-secondary group-hover:border-hairline-strong group-hover:text-ink'
+                              : 'border-hairline bg-canvas text-ink-secondary group-hover:border-hairline-strong group-hover:text-ink'
                           }`}
                         >
                           {isOpen ? (
@@ -114,7 +122,7 @@ export function FaqSection() {
                           }}
                           className="overflow-hidden"
                         >
-                          <div className="pb-6 pl-8 pr-4 sm:pl-9 sm:pr-12">
+                          <div className="pb-6 pl-8 pr-4 sm:pl-10 sm:pr-12">
                             <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
                               {item.answer}
                             </p>

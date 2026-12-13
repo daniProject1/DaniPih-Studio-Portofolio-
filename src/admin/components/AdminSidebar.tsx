@@ -307,7 +307,7 @@ export function AdminSidebar({
             aria-modal="true"
             aria-label="Menu Navigasi Admin"
             onClick={(e) => e.stopPropagation()}
-            className="h-full w-72 max-w-[85vw] border-r border-hairline shadow-xl"
+            className="h-full w-72 max-w-[85vw] border-r border-hairline"
           >
             {renderSidebarContent(true)}
           </div>

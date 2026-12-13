@@ -28,11 +28,11 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const BRAND_INFO = {
   name: 'DaniPih Studio',
-  category: 'Agensi Digital & Studio Produk Berbasis AI',
+  category: 'Digital Creative Studio',
   tagline: 'Dipimpin manusia. Didukung AI. Dibangun untuk masa depan.',
-  heroHeadline: 'Kami Membangun Pengalaman Digital.',
+  heroHeadline: 'Pengalaman digital yang dirancang dengan tujuan.',
   heroDescription:
-    'DaniPih Studio adalah agensi digital dan studio produk yang berfokus pada solusi modern, desain yang terstruktur, dan teknologi yang andal.',
+    'Kami membantu bisnis membangun kehadiran digital melalui website, identitas visual, dan solusi kreatif yang dirancang dengan teknologi.',
   copyrightYear: 2026,
   logos: {
     darkPrimary: '/assets/aistudio/07-versi-gelap_3b5f9811.png',

@@ -1,27 +1,29 @@
-import { ArrowRight, ArrowDownRight } from 'lucide-react';
+import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import heroMonolithImg from '../assets/images/hero_monolith_sculpture_1797147821149.jpg';
 import { BRAND_INFO } from '../data/siteContent';
-import { ResilientImage } from '../components/ResilientImage';
-import { Reveal } from '../components/Reveal';
+import { BrandLogo } from '../components/BrandLogo';
 import { SplitHeading } from '../components/SplitHeading';
-import { MotionCard } from '../components/MotionCard';
-
-const HERO_VISUAL_PATH = '/src/assets/images/hero_abstract_geometry_1796894909989.jpg';
+import { ResilientImage } from '../components/ResilientImage';
 
 const STUDIO_PILLARS = [
   {
     number: '01',
-    label: 'Kendali Penuh Manusia',
-    detail: 'Keputusan arsitektur, arah visual, dan mutu akhir dipegang langsung oleh spesialis.',
+    label: 'Keputusan Dipimpin Manusia',
+    detail:
+      'Arah kreatif, arsitektur sistem, dan persetujuan kualitas dipegang penuh oleh manusia.',
   },
   {
     number: '02',
-    label: 'Presisi Didukung AI',
-    detail: 'Alur kerja AI terstruktur mempercepat eksplorasi, riset, dan audit teknis.',
+    label: 'Alur Kerja Didukung AI',
+    detail:
+      'AI berperan sebagai pendukung riset, eksplorasi, dan iterasi teknis secara terukur.',
   },
   {
     number: '03',
-    label: 'Dibangun Tahan Lama',
-    detail: 'Fondasi modular dan aksesibel yang dirancang untuk kejelasan jangka panjang.',
+    label: 'Desain Berorientasi Tujuan',
+    detail:
+      'Setiap antarmuka dirancang demi kejelasan pesan, keterbacaan, dan ketahanan jangka panjang.',
   },
 ];
 
@@ -30,119 +32,165 @@ export function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative border-b border-hairline bg-canvas transition-colors duration-150"
+      className="relative overflow-hidden border-b border-hairline bg-canvas"
     >
-      <div className="mx-auto max-w-[1200px] px-5 pt-12 pb-16 sm:px-8 sm:pt-18 sm:pb-24 lg:pt-22 lg:pb-24">
+      {/* Latar Arsitektural Monokrom: Grid Halus + Pencahayaan Putih Subtil */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 monolith-grid-bg [mask-image:radial-gradient(ellipse_78%_68%_at_50%_18%,black_30%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 monolith-spotlight"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 monolith-spotlight-side"
+      />
+
+      <div className="relative mx-auto max-w-[1200px] px-5 pt-16 pb-18 sm:px-8 sm:pt-22 sm:pb-24 lg:pt-24 lg:pb-28">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Kolom Kiri: Pernyataan Utama & CTA */}
-          <div className="flex flex-col justify-between lg:col-span-7">
-            <div>
-              <p className="text-sm font-medium tracking-wide text-ink-subtle">
-                {BRAND_INFO.category}
-              </p>
-
-              <SplitHeading
-                as="h1"
-                id="hero-heading"
-                immediate
-                text={BRAND_INFO.heroHeadline}
-                className="mt-5 font-semibold tracking-[-0.03em] text-ink text-[clamp(2.35rem,4.5vw,3.85rem)] leading-[1.05]"
-              />
-
-              <p className="mt-5 font-display text-lg font-medium tracking-[-0.01em] text-ink sm:text-xl">
-                {BRAND_INFO.tagline}
-              </p>
-
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-[1.0625rem]">
-                {BRAND_INFO.heroDescription}
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#services"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-accent-solid px-6 py-3 text-sm font-medium text-accent-contrast whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover"
-                >
-                  <span>Jelajahi Layanan</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="#products"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-hairline bg-surface px-6 py-3 text-sm font-medium text-ink whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-hairline-strong hover:bg-elevated"
-                >
-                  <span>Katalog Produk</span>
-                  <ArrowDownRight className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
-                </a>
-                <a
-                  href="#portfolio"
-                  className="inline-flex min-h-[48px] items-center justify-center px-3 py-3 text-sm font-medium text-ink-secondary underline-offset-4 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-ink hover:underline"
-                >
-                  Lihat Portofolio
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-12 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-hairline pt-6 text-xs text-ink-subtle">
-              <span className="whitespace-nowrap">Sistem Web Korporat Modern</span>
-              <span aria-hidden="true" className="text-ink-muted">
+          {/* Kolom Kiri (7 Col): Tipografi Editorial Berani + Tagline + CTA */}
+          <div className="flex flex-col justify-center lg:col-span-7">
+            <p className="text-xs font-medium tracking-[0.14em] text-ink-subtle">
+              {BRAND_INFO.name}
+              <span aria-hidden="true" className="mx-2 text-ink-muted">
                 ·
               </span>
-              <span className="whitespace-nowrap">Arsitektur UI/UX</span>
-              <span aria-hidden="true" className="text-ink-muted">
-                ·
-              </span>
-              <span className="whitespace-nowrap">Katalog Produk Digital</span>
-              <span aria-hidden="true" className="text-ink-muted">
-                ·
-              </span>
-              <span className="whitespace-nowrap">Alur Kerja AI Terapan</span>
+              {BRAND_INFO.category}
+            </p>
+
+            <SplitHeading
+              as="h1"
+              id="hero-heading"
+              immediate
+              text={BRAND_INFO.heroHeadline}
+              className="mt-5 font-semibold tracking-[-0.038em] text-ink text-[clamp(2.5rem,5.4vw,4.55rem)] leading-[1.02]"
+            />
+
+            <p className="mt-6 font-display text-lg font-medium tracking-[-0.012em] text-ink sm:text-xl">
+              {BRAND_INFO.tagline}
+            </p>
+
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+              {BRAND_INFO.heroDescription}
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#services"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-accent-solid px-6 py-3 text-sm font-medium text-accent-contrast whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover"
+              >
+                <span>Jelajahi Layanan</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="#products"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-hairline bg-surface/90 px-6 py-3 text-sm font-medium text-ink whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-hairline-strong hover:bg-elevated"
+              >
+                <span>Katalog Produk</span>
+                <ArrowDownRight
+                  className="h-4 w-4 text-ink-subtle"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="#portfolio"
+                className="inline-flex min-h-[48px] items-center justify-center px-3 py-3 text-sm font-medium text-ink-secondary underline-offset-4 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-ink hover:underline"
+              >
+                Lihat Portofolio
+              </a>
             </div>
           </div>
 
-          {/* Kolom Kanan: Visual Geometris Abstrak Editorial */}
-          <Reveal className="lg:col-span-5 flex">
-            <div className="relative flex w-full flex-col overflow-hidden rounded-lg border border-hairline bg-surface">
-              <div className="relative aspect-[4/3] w-full flex-1 lg:aspect-auto lg:min-h-[430px]">
+          {/* Kolom Kanan (5 Col): Panggung Visual 3D Monokrom Futuristik + Identitas Resmi */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-lg border border-hairline bg-surface">
+              {/* Garis Cahaya Putih Tipis di Tepian Atas */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px monolith-top-beam"
+              />
+
+              {/* Visual 3D Obsidian & Titanium Monokrom */}
+              <div className="relative aspect-[16/11] w-full flex-1 overflow-hidden bg-canvas lg:aspect-auto lg:min-h-[340px]">
                 <ResilientImage
-                  src={HERO_VISUAL_PATH}
-                  alt="Patung monolit geometris abstrak hitam matte yang merepresentasikan desain arsitektural DaniPih Studio"
-                  loading="eager"
-                  fallbackLabel="Studi Geometris DaniPih Studio"
+                  src={heroMonolithImg}
+                  alt="Struktur arsitektur 3D monokrom gelap DaniPih Studio dengan pencahayaan putih subtil"
+                  fallbackLabel="DaniPih Studio"
                   className="h-full w-full object-cover object-center"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-surface/15 to-transparent"
                 />
               </div>
-              <div className="flex items-center justify-between border-t border-hairline bg-surface px-5 py-3.5 text-xs text-ink-secondary">
-                <span className="font-medium text-ink">DaniPih Studio</span>
-                <span className="text-ink-subtle">Presisi · Kejelasan · Ketelitian</span>
+
+              {/* Strip Identitas & Spesifikasi Studio di Bawah Visual */}
+              <div className="relative border-t border-hairline bg-surface/95 px-5 py-4 sm:px-6">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={BRAND_INFO.logos.appIcon}
+                      alt="Simbol resmi V DaniPih Studio"
+                      width={28}
+                      height={28}
+                      decoding="async"
+                      className="h-7 w-7 rounded border border-hairline bg-canvas p-1 object-contain"
+                    />
+                    <BrandLogo size="sm" />
+                  </div>
+                  <div className="flex items-center gap-3 text-xs text-ink-secondary tabular-nums">
+                    <span>5 Layanan Inti</span>
+                    <span aria-hidden="true" className="text-ink-muted">
+                      ·
+                    </span>
+                    <span>7 Tahap Kerja</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </Reveal>
+          </motion.div>
         </div>
 
-        {/* Baris Fondasi Studio dengan Animasi Motion Card */}
-        <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {/* Baris Fondasi Arsitektural 3 Pilar (Tanpa Kartu Seragam Berlebihan) */}
+        <div className="mt-16 grid grid-cols-1 border-t border-hairline pt-10 md:grid-cols-3 md:divide-x md:divide-hairline">
           {STUDIO_PILLARS.map((pillar, index) => (
-            <MotionCard
+            <motion.div
               key={pillar.number}
-              as="div"
-              delay={index * 0.06}
-              className="rounded-lg border border-hairline bg-surface p-5 transition-colors duration-200 hover:border-hairline-strong sm:p-6"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.46,
+                delay: index * 0.06,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className={`py-5 md:py-0 ${
+                index === 0
+                  ? 'md:pr-8'
+                  : index === 1
+                    ? 'border-t border-hairline md:border-t-0 md:px-8'
+                    : 'border-t border-hairline md:border-t-0 md:pl-8'
+              }`}
             >
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-xs font-semibold text-ink-subtle tabular-nums">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs font-medium text-ink-subtle tabular-nums">
                   {pillar.number}.
                 </span>
-                <p className="font-display text-sm font-semibold text-ink">
+                <p className="font-display text-sm font-semibold tracking-tight text-ink">
                   {pillar.label}
                 </p>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                 {pillar.detail}
               </p>
-            </MotionCard>
+            </motion.div>
           ))}
         </div>
       </div>

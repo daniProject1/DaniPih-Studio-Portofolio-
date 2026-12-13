@@ -1,26 +1,7 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
-/* Light Mode — Monochrome Editorial Palette (File 01 §8) */
+/* Monolithic Digital Studio — Permanent Dark Monochrome Design Lock */
 :root {
-  --bg-canvas: #ffffff;
-  --bg-surface: #f5f5f5;
-  --bg-elevated: #ebebeb;
-  --text-primary: #0b0b0b;
-  --text-secondary: #444444;
-  --text-subtle: #666666;
-  --text-muted: #777777;
-  --border-hairline: #e5e5e5;
-  --border-strong: #bdbdbd;
-  --btn-primary-bg: #0b0b0b;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover: #262626;
-  --focus-ring: #0b0b0b;
-  --scrim-edge: rgba(255, 255, 255, 0.92);
-}
-
-/* Dark Mode — Default Studio Palette (File 01 §8) */
-.dark {
   --bg-canvas: #0b0b0b;
   --bg-surface: #151515;
   --bg-elevated: #222222;
@@ -35,6 +16,7 @@
   --btn-primary-hover: #e5e5e5;
   --focus-ring: #ffffff;
   --scrim-edge: rgba(11, 11, 11, 0.92);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -71,7 +53,6 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 180ms ease, color 180ms ease;
   }
 
   h1,
@@ -88,6 +69,49 @@
   }
 }
 
+/* Futuristic Monochrome Atmospheric Primitives (pure white/grayscale only) */
+.monolith-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.monolith-spotlight {
+  background: radial-gradient(
+    65% 55% at 50% 0%,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.025) 45%,
+    rgba(11, 11, 11, 0) 100%
+  );
+}
+
+.monolith-spotlight-side {
+  background: radial-gradient(
+    55% 60% at 76% 42%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(11, 11, 11, 0) 100%
+  );
+}
+
+.monolith-top-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+}
+
+.monolith-surface-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.035) 0%,
+    rgba(255, 255, 255, 0) 42%
+  );
+}
+
 /* Lenis smooth scroll base integration */
 html.lenis,
 html.lenis body {
@@ -102,15 +126,10 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Official dark logo blending so #111111 matte melts cleanly into dark surfaces without altering logo pixels or proportions */
+/* Official dark logo blending so #111111 matte melts cleanly into #0B0B0B/#151515 surfaces without altering logo pixels or proportions */
 .danipih-logo-dark-blend {
   filter: contrast(1.3) brightness(0.95);
   mix-blend-mode: screen;
-}
-
-/* Official light logo blending so #FFFFFF matte melts cleanly into light surfaces */
-.danipih-logo-light-blend {
-  mix-blend-mode: multiply;
 }
 
 @media (prefers-reduced-motion: reduce) {

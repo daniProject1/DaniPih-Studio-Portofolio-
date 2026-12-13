@@ -2,10 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Menu,
-  Moon,
   Plus,
   RefreshCw,
-  Sun,
   X,
 } from 'lucide-react';
 import { ProductDetailModal } from '../components/ProductDetailModal';
@@ -47,7 +45,6 @@ import {
   formatDateKey,
 } from '../utils/analyticsAggregator';
 import { STUDIO_MEDIA_PRESETS } from '../data/catalogSeed';
-import type { ThemeMode } from '../hooks/useTheme';
 import type {
   AnalyticsEvent,
   AnalyticsRangePreset,
@@ -62,8 +59,6 @@ import type {
 
 interface AdminDashboardPageProps {
   pathname: string;
-  theme: ThemeMode;
-  onToggleTheme: () => void;
   onNavigate: (path: string) => void;
 }
 
@@ -120,8 +115,6 @@ function resolvePathForSection(section: AdminSectionId): string {
 
 export function AdminDashboardPage({
   pathname,
-  theme,
-  onToggleTheme,
   onNavigate,
 }: AdminDashboardPageProps) {
   const { user, role, signOutAdmin } = useAdminAuth();
@@ -502,22 +495,6 @@ export function AdminDashboardPage({
 
             <button
               type="button"
-              onClick={onToggleTheme}
-              aria-label={
-                theme === 'dark' ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Gelap'
-              }
-              title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-hairline bg-surface text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Moon className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-
-            <button
-              type="button"
               onClick={() => handleSelectSection('profile')}
               title={`Profil ${user.email ?? ''}`}
               aria-label="Buka profil admin"
@@ -548,7 +525,7 @@ export function AdminDashboardPage({
           {toastError && (
             <div
               role="alert"
-              className="mb-5 flex items-center justify-between gap-3 rounded-md border border-red-500/40 bg-surface px-4 py-3 text-xs text-red-600 dark:text-red-300"
+              className="mb-5 flex items-center justify-between gap-3 rounded-md border border-hairline-strong bg-elevated px-4 py-3 text-xs text-ink"
             >
               <span>{toastError}</span>
               <button
@@ -691,11 +668,7 @@ export function AdminDashboardPage({
               onLogout={() => void signOutAdmin()}
             />
           ) : activeSection === 'settings' ? (
-            <SettingsSection
-              theme={theme}
-              onToggleTheme={onToggleTheme}
-              onBackToSite={() => onNavigate('/')}
-            />
+            <SettingsSection onBackToSite={() => onNavigate('/')} />
           ) : (
             <SecuritySection auditLogs={auditLogs} />
           )}
@@ -747,7 +720,7 @@ export function AdminDashboardPage({
                 type="button"
                 disabled={busyActionId === deleteTarget.item.id}
                 onClick={() => void handleConfirmDelete()}
-                className="rounded-md border border-red-500/60 bg-red-600 px-4 py-2 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-50"
+                className="rounded-md bg-accent-solid px-4 py-2 text-xs font-medium text-accent-contrast hover:bg-accent-hover disabled:opacity-50"
               >
                 {busyActionId === deleteTarget.item.id
                   ? 'Menghapus...'

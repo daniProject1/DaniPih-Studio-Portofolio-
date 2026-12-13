@@ -39,32 +39,33 @@ export function PortfolioSection({
     <section
       id="portfolio"
       aria-labelledby="portfolio-heading"
-      className="border-b border-hairline bg-canvas py-20 transition-colors duration-150 sm:py-24 lg:py-28"
+      className="relative border-b border-hairline bg-canvas py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        {/* Tajuk Editorial + Kontrol Filter */}
         <div className="flex flex-col gap-6 border-b border-hairline pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <p className="text-sm font-medium text-ink-subtle">
+            <p className="text-xs font-medium tracking-[0.14em] text-ink-subtle">
               Portofolio &amp; Studi Studio
             </p>
             <SplitHeading
               as="h2"
               id="portfolio-heading"
               text="Bukti di atas klaim. Setiap karya diberi label secara transparan."
-              className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl"
+              className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]"
             />
-            <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            <p className="mt-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
               Kami membedakan secara jelas antara proyek studio yang selesai,
               eksperimen internal, konsep demo, dan konsep desain yang belum
               dibangun—tanpa mengarang klien atau testimoni palsu.
             </p>
           </div>
 
-          {/* Kontrol Filter Kategori Sisi Klien */}
+          {/* Kontrol Filter Kategori Segmented Monokrom */}
           <div
             role="group"
             aria-label="Filter portofolio berdasarkan kategori"
-            className="flex flex-wrap items-center gap-2 lg:flex-nowrap shrink-0"
+            className="flex flex-wrap items-center gap-1.5 rounded-lg border border-hairline bg-surface p-1.5 lg:flex-nowrap shrink-0"
           >
             {PORTFOLIO_CATEGORIES.map((category) => {
               const isSelected = activeCategory === category;
@@ -74,15 +75,15 @@ export function PortfolioSection({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveCategory(category)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3.5 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     isSelected
-                      ? 'border-accent-solid bg-accent-solid text-accent-contrast'
-                      : 'border-hairline bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink'
+                      ? 'bg-accent-solid text-accent-contrast'
+                      : 'text-ink-secondary hover:bg-elevated hover:text-ink'
                   }`}
                 >
                   <span>{category}</span>
                   <span
-                    className={`text-xs tabular-nums ${
+                    className={`font-mono text-[11px] tabular-nums ${
                       isSelected ? 'opacity-75' : 'text-ink-muted'
                     }`}
                   >
@@ -94,12 +95,17 @@ export function PortfolioSection({
           </div>
         </div>
 
-        {/* Keterangan Klasifikasi Transparan */}
+        {/* Panduan Klasifikasi Transparan */}
         <div className="mt-6 grid grid-cols-1 gap-4 border-b border-hairline pb-8 sm:grid-cols-2 lg:grid-cols-4">
-          {CLASSIFICATION_GUIDE.map((entry) => (
+          {CLASSIFICATION_GUIDE.map((entry, idx) => (
             <div key={entry.label} className="text-xs">
-              <p className="font-semibold text-ink">{entry.label}</p>
-              <p className="mt-1 leading-relaxed text-ink-subtle">
+              <div className="flex items-baseline gap-2">
+                <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                  0{idx + 1}
+                </span>
+                <p className="font-semibold text-ink">{entry.label}</p>
+              </div>
+              <p className="mt-1.5 leading-relaxed text-ink-subtle">
                 {entry.meaning}
               </p>
             </div>
@@ -111,7 +117,7 @@ export function PortfolioSection({
           data-testid="portfolio-grid"
           data-active-category={activeCategory}
           aria-live="polite"
-          className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2"
+          className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2"
         >
           {visibleItems.length === 0 ? (
             <div className="col-span-full rounded-lg border border-hairline bg-surface p-10 text-center">
@@ -141,22 +147,29 @@ export function PortfolioSection({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
                   whileHover={{
-                    y: -4,
+                    y: -3,
                     transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] },
                   }}
                   transition={{
-                    duration: 0.44,
+                    duration: 0.46,
                     delay: index * 0.05,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`group overflow-hidden rounded-lg border border-hairline bg-surface transition-colors duration-200 hover:border-hairline-strong ${
+                  className={`group relative overflow-hidden rounded-lg border border-hairline bg-surface transition-colors duration-200 hover:border-hairline-strong ${
                     isLeadCard
                       ? 'md:col-span-2 grid grid-cols-1 lg:grid-cols-12'
                       : 'flex flex-col'
                   }`}
                 >
+                  {isLeadCard && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px monolith-top-beam"
+                    />
+                  )}
+
                   <div
-                    className={`relative overflow-hidden ${
+                    className={`relative overflow-hidden bg-canvas ${
                       isLeadCard
                         ? 'border-b border-hairline lg:col-span-7 lg:border-b-0 lg:border-r'
                         : 'border-b border-hairline'
@@ -164,17 +177,23 @@ export function PortfolioSection({
                   >
                     {item.imageStyle === 'logo-plate' ? (
                       <div
-                        className={`flex w-full items-center justify-center p-8 transition-transform duration-300 group-hover:scale-[1.02] ${
+                        className={`relative flex w-full items-center justify-center p-10 transition-transform duration-300 group-hover:scale-[1.02] ${
                           isLeadCard
-                            ? 'aspect-video lg:h-full lg:min-h-[340px]'
-                            : 'aspect-video'
+                            ? 'aspect-[16/10] lg:h-full lg:min-h-[360px]'
+                            : 'aspect-[16/10]'
                         } ${isDarkLogoPlate ? 'bg-[#0B0B0B]' : 'bg-[#EDEDED]'}`}
                       >
+                        {isDarkLogoPlate && (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 monolith-spotlight opacity-90"
+                          />
+                        )}
                         <ResilientImage
                           src={item.imageUrl}
                           alt={item.imageAlt}
                           fallbackLabel={item.title}
-                          className={`max-h-44 w-auto object-contain ${
+                          className={`relative max-h-40 w-auto object-contain ${
                             isDarkLogoPlate
                               ? 'danipih-logo-dark-blend'
                               : 'mix-blend-multiply'
@@ -182,19 +201,27 @@ export function PortfolioSection({
                         />
                       </div>
                     ) : (
-                      <ResilientImage
-                        src={item.imageUrl}
-                        alt={item.imageAlt}
-                        fallbackLabel={item.title}
-                        className={`w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] ${
-                          isLeadCard ? 'aspect-video lg:h-full' : 'aspect-video'
-                        }`}
-                      />
+                      <div className="relative overflow-hidden">
+                        <ResilientImage
+                          src={item.imageUrl}
+                          alt={item.imageAlt}
+                          fallbackLabel={item.title}
+                          className={`w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                            isLeadCard
+                              ? 'aspect-[16/10] lg:h-full lg:min-h-[360px]'
+                              : 'aspect-[16/10]'
+                          }`}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/45 via-transparent to-transparent"
+                        />
+                      </div>
                     )}
                   </div>
 
                   <div
-                    className={`flex flex-1 flex-col justify-between p-6 ${
+                    className={`relative flex flex-1 flex-col justify-between p-6 ${
                       isLeadCard ? 'lg:col-span-5 lg:p-8' : ''
                     }`}
                   >
@@ -212,7 +239,7 @@ export function PortfolioSection({
                       </div>
 
                       <h3
-                        className={`mt-3 font-semibold tracking-tight text-ink ${
+                        className={`mt-3.5 font-semibold tracking-tight text-ink ${
                           isLeadCard ? 'text-2xl sm:text-3xl' : 'text-xl'
                         }`}
                       >

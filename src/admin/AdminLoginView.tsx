@@ -1,19 +1,12 @@
-import { ArrowLeft, Lock, LogOut, Moon, ShieldAlert, Sun } from 'lucide-react';
+import { ArrowLeft, Lock, LogOut, ShieldAlert } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { useAdminAuth } from './AdminAuthContext';
-import type { ThemeMode } from '../hooks/useTheme';
 
 interface AdminLoginViewProps {
-  theme: ThemeMode;
-  onToggleTheme: () => void;
   onNavigatePublic: () => void;
 }
 
-export function AdminLoginView({
-  theme,
-  onToggleTheme,
-  onNavigatePublic,
-}: AdminLoginViewProps) {
+export function AdminLoginView({ onNavigatePublic }: AdminLoginViewProps) {
   const {
     authReady,
     user,
@@ -25,33 +18,22 @@ export function AdminLoginView({
   } = useAdminAuth();
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink transition-colors duration-150">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
       {/* Top Bar Minimal */}
       <header className="border-b border-hairline bg-canvas">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 sm:px-8">
           <button
             type="button"
             onClick={onNavigatePublic}
-            className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary transition-colors duration-150 hover:text-ink"
+            className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-ink-secondary transition-colors duration-150 hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Kembali ke Situs Publik</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={
-              theme === 'dark' ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Gelap'
-            }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline bg-surface text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
+            Monolithic Admin
+          </span>
         </div>
       </header>
 
@@ -87,15 +69,15 @@ export function AdminLoginView({
               <div className="space-y-4">
                 <div
                   role="alert"
-                  className="flex items-start gap-3 rounded-md border border-red-500/40 bg-canvas p-4 text-xs text-red-600 dark:text-red-300"
+                  className="flex items-start gap-3 rounded-md border border-hairline-strong bg-elevated p-4 text-xs text-ink"
                 >
                   <ShieldAlert
-                    className="mt-0.5 h-4 w-4 shrink-0"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-ink"
                     aria-hidden="true"
                   />
                   <div>
                     <p className="font-semibold">Akses Ditolak</p>
-                    <p className="mt-1 leading-relaxed">
+                    <p className="mt-1 leading-relaxed text-ink-secondary">
                       {authError ??
                         'Akun yang sedang masuk tidak memiliki izin administrator.'}
                     </p>
@@ -121,7 +103,7 @@ export function AdminLoginView({
                 {authError && (
                   <div
                     role="alert"
-                    className="rounded-md border border-red-500/40 bg-canvas px-4 py-3 text-xs text-red-600 dark:text-red-300"
+                    className="rounded-md border border-hairline-strong bg-elevated px-4 py-3 text-xs text-ink"
                   >
                     {authError}
                   </div>

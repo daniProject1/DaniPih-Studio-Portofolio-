@@ -19,7 +19,7 @@ import { AdminAuthProvider, useAdminAuth } from './admin/AdminAuthContext';
 import { AdminLoginView } from './admin/AdminLoginView';
 import { AdminDashboardPage } from './admin/AdminDashboardPage';
 import { useLenisSmoothScroll } from './hooks/useLenisSmoothScroll';
-import { useTheme, type ThemeMode } from './hooks/useTheme';
+import { useTheme } from './hooks/useTheme';
 import { testFirestoreConnection } from './lib/firebase';
 import {
   recordProductDetailView,
@@ -63,12 +63,8 @@ function isAdminPath(pathname: string): boolean {
 }
 
 function PublicSiteView({
-  theme,
-  onToggleTheme,
   onOpenAdmin,
 }: {
-  theme: ThemeMode;
-  onToggleTheme: () => void;
   onOpenAdmin: () => void;
 }) {
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -174,11 +170,7 @@ function PublicSiteView({
         Lewati ke konten utama
       </a>
 
-      <Navbar
-        activeSection={activeSection}
-        theme={theme}
-        onToggleTheme={onToggleTheme}
-      />
+      <Navbar activeSection={activeSection} />
 
       <main id="main-content">
         <HeroSection />
@@ -226,13 +218,9 @@ function PublicSiteView({
 
 function AdminRouteGate({
   pathname,
-  theme,
-  onToggleTheme,
   onNavigate,
 }: {
   pathname: string;
-  theme: ThemeMode;
-  onToggleTheme: () => void;
   onNavigate: (path: string) => void;
 }) {
   const { authReady, user, isAuthorizedAdmin } = useAdminAuth();
@@ -245,26 +233,17 @@ function AdminRouteGate({
 
   if (!authReady || !user || !isAuthorizedAdmin) {
     return (
-      <AdminLoginView
-        theme={theme}
-        onToggleTheme={onToggleTheme}
-        onNavigatePublic={() => onNavigate('/')}
-      />
+      <AdminLoginView onNavigatePublic={() => onNavigate('/')} />
     );
   }
 
   return (
-    <AdminDashboardPage
-      pathname={pathname}
-      theme={theme}
-      onToggleTheme={onToggleTheme}
-      onNavigate={onNavigate}
-    />
+    <AdminDashboardPage pathname={pathname} onNavigate={onNavigate} />
   );
 }
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
+  useTheme();
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
@@ -308,18 +287,9 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <AdminAuthProvider>
           {onAdminRoute ? (
-            <AdminRouteGate
-              pathname={pathname}
-              theme={theme}
-              onToggleTheme={toggleTheme}
-              onNavigate={navigate}
-            />
+            <AdminRouteGate pathname={pathname} onNavigate={navigate} />
           ) : (
-            <PublicSiteView
-              theme={theme}
-              onToggleTheme={toggleTheme}
-              onOpenAdmin={() => navigate('/admin')}
-            />
+            <PublicSiteView onOpenAdmin={() => navigate('/admin')} />
           )}
         </AdminAuthProvider>
       </MotionConfig>

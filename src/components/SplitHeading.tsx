@@ -49,11 +49,11 @@ export function SplitHeading({
       if (immediate) {
         gsap.fromTo(
           wordNodes,
-          { yPercent: 110, opacity: 0 },
+          { yPercent: 100, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.72,
+            duration: 0.48,
             delay,
             stagger: 0.06,
             ease: 'power3.out',
@@ -63,13 +63,13 @@ export function SplitHeading({
       } else {
         gsap.fromTo(
           wordNodes,
-          { yPercent: 110, opacity: 0 },
+          { yPercent: 100, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.68,
+            duration: 0.48,
             delay,
-            stagger: 0.055,
+            stagger: 0.06,
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {

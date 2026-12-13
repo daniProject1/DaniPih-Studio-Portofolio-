@@ -469,7 +469,7 @@ export function ProductEditorView({
       {(submitError || uploadError) && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-md border border-red-500/40 bg-surface px-4 py-3 text-xs text-red-600 dark:text-red-300"
+          className="flex items-start gap-2.5 rounded-md border border-hairline-strong bg-elevated px-4 py-3 text-xs text-ink"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <p>{submitError ?? uploadError}</p>
@@ -534,10 +534,10 @@ export function ProductEditorView({
                   value={form.name}
                   onChange={(e) => handleNameChange(e.target.value)}
                   placeholder="Contoh: DaniPih Monochrome Design Kit"
-                  className="mt-1.5 block min-h-[42px] w-full rounded-md border border-hairline bg-canvas px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                  className="mt-1.5 block min-h-[42px] w-full rounded-md border border-hairline bg-canvas px-3.5 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
                 />
                 {errors.name && (
-                  <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                  <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                     {errors.name}
                   </p>
                 )}
@@ -581,11 +581,11 @@ export function ProductEditorView({
                       updateField('slug', slugifyText(e.target.value));
                     }}
                     placeholder="danipih-monochrome-design-kit"
-                    className="min-h-[40px] w-full bg-transparent px-3 py-2 font-mono text-xs text-ink placeholder:text-ink-muted focus:outline-none"
+                    className="min-h-[40px] w-full bg-transparent px-3 py-2 font-mono text-xs text-ink placeholder:text-ink-subtle focus:outline-none"
                   />
                 </div>
                 {errors.slug && (
-                  <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                  <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                     {errors.slug}
                   </p>
                 )}
@@ -613,10 +613,10 @@ export function ProductEditorView({
                     updateField('shortDescription', e.target.value)
                   }
                   placeholder="Ringkasan padat 1–2 kalimat yang menjelaskan manfaat utama produk."
-                  className="mt-1.5 block w-full rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-xs leading-relaxed text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                  className="mt-1.5 block w-full rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-xs leading-relaxed text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
                 />
                 {errors.shortDescription && (
-                  <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                  <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                     {errors.shortDescription}
                   </p>
                 )}
@@ -644,10 +644,10 @@ export function ProductEditorView({
                     updateField('fullDescription', e.target.value)
                   }
                   placeholder="Jelaskan spesifikasi, keunggulan, cakupan paket, dan manfaat produk secara jelas. Pisahkan paragraf dengan baris kosong."
-                  className="mt-1.5 block w-full rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-xs leading-relaxed text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                  className="mt-1.5 block w-full rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-xs leading-relaxed text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
                 />
                 {errors.fullDescription && (
-                  <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                  <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                     {errors.fullDescription}
                   </p>
                 )}
@@ -730,7 +730,7 @@ export function ProductEditorView({
                 onChange={(e) => setGalleryUrlInput(e.target.value)}
                 placeholder="Atau tempel URL HTTPS gambar (https://...)"
                 aria-label="URL gambar galeri tambahan"
-                className="min-h-[38px] flex-1 rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                className="min-h-[38px] flex-1 rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
               />
               <button
                 type="button"
@@ -743,7 +743,7 @@ export function ProductEditorView({
             </div>
 
             {errors.galleryUrls && (
-              <p className="mt-2 text-xs text-red-600 dark:text-red-300">
+              <p className="mt-2 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                 {errors.galleryUrls}
               </p>
             )}
@@ -802,7 +802,7 @@ export function ProductEditorView({
                           type="button"
                           onClick={() => removeGalleryItem(idx)}
                           aria-label={`Hapus gambar galeri ${idx + 1}`}
-                          className="rounded border border-hairline p-1 text-ink-subtle hover:border-red-500/60 hover:text-red-500"
+                          className="rounded border border-hairline p-1 text-ink-subtle hover:border-hairline-strong hover:text-ink"
                         >
                           <Trash2 className="h-3 w-3" />
                         </button>
@@ -830,7 +830,7 @@ export function ProductEditorView({
                 <button
                   type="button"
                   onClick={() => updateField('videoUrl', '')}
-                  className="inline-flex items-center gap-1 rounded border border-hairline bg-canvas px-2.5 py-1 text-[11px] text-ink-secondary hover:text-red-500"
+                  className="inline-flex items-center gap-1 rounded border border-hairline bg-canvas px-2.5 py-1 text-[11px] text-ink-secondary hover:border-hairline-strong hover:text-ink"
                 >
                   <Trash2 className="h-3 w-3" />
                   <span>Hapus Video</span>
@@ -899,10 +899,10 @@ export function ProductEditorView({
                   value={form.videoUrl}
                   onChange={(e) => updateField('videoUrl', e.target.value)}
                   placeholder="https://www.youtube.com/watch?v=..."
-                  className="mt-1.5 block min-h-[40px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                  className="mt-1.5 block min-h-[40px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
                 />
                 {errors.videoUrl && (
-                  <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                  <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                     {errors.videoUrl}
                   </p>
                 )}
@@ -987,10 +987,10 @@ export function ProductEditorView({
                     value={form[field.key]}
                     onChange={(e) => updateField(field.key, e.target.value)}
                     placeholder={field.placeholder}
-                    className="mt-1.5 block min-h-[40px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                    className="mt-1.5 block min-h-[40px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
                   />
                   {errors[field.key] && (
-                    <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                    <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                       {errors[field.key]}
                     </p>
                   )}
@@ -1049,7 +1049,7 @@ export function ProductEditorView({
                     </select>
                   )}
                   {errors.categoryId && (
-                    <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                    <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                       {errors.categoryId}
                     </p>
                   )}
@@ -1075,7 +1075,7 @@ export function ProductEditorView({
                       className="mt-1.5 block min-h-[38px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink tabular-nums focus:border-ink focus:outline-none"
                     />
                     {errors.displayOrder && (
-                      <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                      <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                         {errors.displayOrder}
                       </p>
                     )}
@@ -1216,7 +1216,7 @@ export function ProductEditorView({
                     <button
                       type="button"
                       onClick={() => updateField('coverUrl', '')}
-                      className="text-xs text-ink-subtle hover:text-red-500"
+                      className="text-xs text-ink-subtle hover:text-ink"
                     >
                       Hapus
                     </button>
@@ -1230,10 +1230,10 @@ export function ProductEditorView({
                 onChange={(e) => updateField('coverUrl', e.target.value)}
                 placeholder="URL cover (https://... atau aset studio)"
                 aria-label="URL gambar cover"
-                className="mt-2.5 block min-h-[36px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                className="mt-2.5 block min-h-[36px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
               />
               {errors.coverUrl && (
-                <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                   {errors.coverUrl}
                 </p>
               )}
@@ -1306,7 +1306,7 @@ export function ProductEditorView({
                       <button
                         type="button"
                         onClick={() => updateField('logoUrl', '')}
-                        className="text-[11px] text-ink-subtle hover:text-red-500"
+                        className="text-[11px] text-ink-subtle hover:text-ink"
                       >
                         Hapus
                       </button>
@@ -1324,10 +1324,10 @@ export function ProductEditorView({
                 onChange={(e) => updateField('logoUrl', e.target.value)}
                 placeholder="URL logo (https://... atau aset studio)"
                 aria-label="URL logo produk"
-                className="mt-2.5 block min-h-[36px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                className="mt-2.5 block min-h-[36px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
               />
               {errors.logoUrl && (
-                <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                   {errors.logoUrl}
                 </p>
               )}

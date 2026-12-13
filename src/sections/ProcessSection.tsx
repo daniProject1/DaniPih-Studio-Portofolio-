@@ -154,33 +154,37 @@ export function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="border-b border-hairline bg-surface py-20 transition-colors duration-150 sm:py-24 lg:py-28"
+      className="relative border-b border-hairline bg-surface py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <div className="flex flex-col gap-5 border-b border-hairline pb-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-ink-subtle">
-              Interactive Process Journey
+        <div className="grid grid-cols-1 gap-6 border-b border-hairline pb-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-medium tracking-[0.14em] text-ink-subtle">
+              Alur Kerja Terstruktur
+              <span aria-hidden="true" className="mx-2 text-ink-muted">
+                ·
+              </span>
+              7 Tahapan
             </p>
             <SplitHeading
               as="h2"
               id="process-heading"
               text="Tujuh tahapan terstruktur dari penemuan hingga pengiriman terverifikasi."
-              className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl"
+              className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]"
             />
           </div>
-          <div className="max-w-md space-y-2">
+          <div className="space-y-2.5 lg:col-span-5 lg:pl-6">
             <p className="text-sm leading-relaxed text-ink-secondary">
               Setiap tahapan memiliki gerbang peninjauan manusia agar mutu visual,
               aksesibilitas, dan arsitektur teknis tetap selaras.
             </p>
-            <p className="text-xs font-medium text-ink-subtle tabular-nums">
-              Progres aktif: Tahap {activeStage.step} / 07 · {activeStage.title}
+            <p className="font-mono text-xs text-ink-subtle tabular-nums">
+              Progres aktif: {activeStage.step} / 07 · {activeStage.title}
             </p>
           </div>
         </div>
 
-        {/* Bar Indikator Perjalanan 7 Tahap */}
+        {/* Rel Progres Arsitektural 7 Tahap */}
         <div
           aria-label="Indikator progres tujuh tahap proses kerja"
           className="mt-8 grid grid-cols-7 gap-2"
@@ -197,14 +201,14 @@ export function ProcessSection() {
                 className="group flex flex-col gap-2 py-1 text-left"
               >
                 <span
-                  className={`block h-1 w-full rounded-full transition-colors duration-200 ${
+                  className={`block h-1 w-full rounded-sm transition-colors duration-200 ${
                     isReached ? 'bg-ink' : 'bg-hairline'
                   }`}
                 />
                 <span
-                  className={`hidden text-[11px] font-medium tabular-nums truncate sm:block ${
+                  className={`hidden font-mono text-[11px] tabular-nums truncate sm:block ${
                     isCurrent
-                      ? 'text-ink'
+                      ? 'font-semibold text-ink'
                       : isReached
                         ? 'text-ink-secondary'
                         : 'text-ink-muted'
@@ -247,7 +251,7 @@ export function ProcessSection() {
                   >
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-[21px] top-7 h-2.5 w-2.5 rounded-full border transition-colors duration-200 sm:-left-[25px] ${
+                      className={`absolute -left-[21px] top-7 h-2.5 w-2.5 rounded-sm border transition-colors duration-200 sm:-left-[25px] ${
                         isActive
                           ? 'border-ink bg-ink'
                           : isCompleted
@@ -262,12 +266,12 @@ export function ProcessSection() {
                       aria-pressed={isActive}
                       className={`group flex w-full items-start gap-4 rounded-lg border p-5 text-left transition-colors duration-150 sm:gap-5 ${
                         isActive
-                          ? 'border-ink bg-canvas'
+                          ? 'border-hairline-strong bg-canvas'
                           : 'border-hairline bg-canvas/55 hover:border-hairline-strong hover:bg-canvas'
                       }`}
                     >
                       <span
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border font-display text-sm font-semibold tabular-nums transition-colors duration-150 ${
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold tabular-nums transition-colors duration-150 ${
                           isActive
                             ? 'border-accent-solid bg-accent-solid text-accent-contrast'
                             : 'border-hairline bg-surface text-ink-secondary group-hover:text-ink'
@@ -277,11 +281,11 @@ export function ProcessSection() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <h3 className="text-base font-semibold text-ink sm:text-lg">
+                          <h3 className="text-base font-semibold tracking-tight text-ink sm:text-lg">
                             {stage.title}
                           </h3>
-                          <span className="text-xs text-ink-subtle tabular-nums whitespace-nowrap">
-                            Tahap {stage.step} / 07
+                          <span className="font-mono text-xs text-ink-subtle tabular-nums whitespace-nowrap">
+                            {stage.step} / 07
                           </span>
                         </div>
                         <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
@@ -318,12 +322,17 @@ export function ProcessSection() {
             </ol>
           </div>
 
-          {/* Kanan: Panel Fokus Tahap & Visual Pendukung di Desktop */}
+          {/* Kanan: Panel Blueprint Spesifikasi Aktif di Desktop */}
           <div className="hidden lg:col-span-5 lg:block">
             <div
               data-testid="process-stage-detail"
-              className="sticky top-24 rounded-lg border border-hairline bg-canvas p-8"
+              className="sticky top-24 overflow-hidden rounded-lg border border-hairline bg-canvas p-8"
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px monolith-top-beam"
+              />
+
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeStage.step}
@@ -332,10 +341,10 @@ export function ProcessSection() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <p className="text-xs font-medium text-ink-subtle tabular-nums">
+                  <p className="font-mono text-xs text-ink-subtle tabular-nums">
                     Tahap {activeStage.step} dari 07 · Spesifikasi Aktif
                   </p>
-                  <h3 className="mt-2.5 text-3xl font-semibold tracking-tight text-ink">
+                  <h3 className="mt-2.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                     {activeStage.step}. {activeStage.title}
                   </h3>
 

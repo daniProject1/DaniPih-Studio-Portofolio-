@@ -179,7 +179,7 @@ export function ProductsSection({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama produk, slug, atau deskripsi..."
               aria-label="Cari produk"
-              className="min-h-[38px] w-full rounded-md border border-hairline bg-canvas pl-9 pr-3 text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+              className="min-h-[38px] w-full rounded-md border border-hairline bg-canvas pl-9 pr-3 text-xs text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
             />
           </div>
 
@@ -394,7 +394,7 @@ export function ProductsSection({
 
                   {/* Logo Produk */}
                   {product.logoUrl && (
-                    <div className="absolute bottom-3 left-3 h-10 w-10 overflow-hidden rounded-md border border-hairline-strong bg-canvas/95 p-1 shadow-xs">
+                    <div className="absolute bottom-3 left-3 h-10 w-10 overflow-hidden rounded-md border border-hairline-strong bg-canvas/95 p-1">
                       <ResilientImage
                         src={product.logoUrl}
                         alt=""
@@ -477,7 +477,7 @@ export function ProductsSection({
                           />
                           <div
                             role="menu"
-                            className="absolute bottom-10 right-0 z-30 w-52 rounded-md border border-hairline-strong bg-surface p-1.5 shadow-lg"
+                            className="absolute bottom-10 right-0 z-30 w-52 rounded-md border border-hairline-strong bg-surface p-1.5"
                           >
                             {product.status === 'published' ? (
                               <button
@@ -583,7 +583,7 @@ export function ProductsSection({
                                 setOpenMenuId(null);
                                 onRequestDelete(product);
                               }}
-                              className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs text-red-600 hover:bg-elevated dark:text-red-400"
+                              className="flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-xs font-medium text-ink hover:bg-elevated"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                               <span>Hapus Permanen</span>
@@ -764,7 +764,7 @@ export function ProductsSection({
                           type="button"
                           onClick={() => onRequestDelete(product)}
                           aria-label={`Hapus ${product.name}`}
-                          className="rounded border border-hairline bg-canvas p-1.5 text-ink-subtle hover:border-red-500/60 hover:text-red-500"
+                          className="rounded border border-hairline bg-canvas p-1.5 text-ink-subtle hover:border-hairline-strong hover:text-ink"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

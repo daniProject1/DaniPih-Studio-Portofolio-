@@ -269,7 +269,7 @@ export function MediaLibrarySection({
         {uploadError && (
           <p
             role="alert"
-            className="mt-3 rounded-md border border-red-500/40 bg-canvas px-3.5 py-2.5 text-xs text-red-600 dark:text-red-300"
+            className="mt-3 rounded-md border border-hairline-strong bg-elevated px-3.5 py-2.5 text-xs text-ink"
           >
             {uploadError}
           </p>
@@ -289,7 +289,7 @@ export function MediaLibrarySection({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari nama file atau folder..."
             aria-label="Cari media"
-            className="min-h-[38px] w-full rounded-md border border-hairline bg-canvas pl-9 pr-3 text-xs text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+            className="min-h-[38px] w-full rounded-md border border-hairline bg-canvas pl-9 pr-3 text-xs text-ink placeholder:text-ink-subtle focus:border-ink focus:outline-none"
           />
         </div>
 
@@ -434,7 +434,7 @@ export function MediaLibrarySection({
                         type="button"
                         onClick={() => onRequestDeleteAsset(asset)}
                         aria-label={`Hapus ${asset.fileName}`}
-                        className="rounded border border-hairline bg-canvas p-1.5 text-ink-subtle hover:border-red-500/60 hover:text-red-500"
+                        className="rounded border border-hairline bg-canvas p-1.5 text-ink-subtle hover:border-hairline-strong hover:text-ink"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -524,7 +524,7 @@ export function MediaLibrarySection({
                             type="button"
                             onClick={() => onRequestDeleteAsset(asset)}
                             aria-label={`Hapus ${asset.fileName}`}
-                            className="rounded border border-hairline bg-canvas p-1.5 text-ink-subtle hover:border-red-500/60 hover:text-red-500"
+                            className="rounded border border-hairline bg-canvas p-1.5 text-ink-subtle hover:border-hairline-strong hover:text-ink"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

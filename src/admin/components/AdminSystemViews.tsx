@@ -7,9 +7,7 @@ import {
   KeyRound,
   Lock,
   LogOut,
-  Moon,
   ShieldCheck,
-  Sun,
   Trash2,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
@@ -19,7 +17,6 @@ import {
   validateCategoryInput,
   type CategoryValidationErrors,
 } from '../../utils/productValidation';
-import type { ThemeMode } from '../../hooks/useTheme';
 import type {
   AdminRole,
   AnalyticsEvent,
@@ -153,7 +150,7 @@ export function CategoriesSection({
                 className="mt-1.5 block min-h-[40px] w-full rounded-md border border-hairline bg-canvas px-3 text-xs text-ink focus:border-ink focus:outline-none"
               />
               {errors.name && (
-                <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                   {errors.name}
                 </p>
               )}
@@ -180,7 +177,7 @@ export function CategoriesSection({
                 className="mt-1.5 block min-h-[40px] w-full rounded-md border border-hairline bg-canvas px-3 font-mono text-xs text-ink focus:border-ink focus:outline-none"
               />
               {errors.slug && (
-                <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                   {errors.slug}
                 </p>
               )}
@@ -203,7 +200,7 @@ export function CategoriesSection({
                 className="mt-1.5 block w-full rounded-md border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-ink focus:outline-none"
               />
               {errors.description && (
-                <p className="mt-1 text-xs text-red-600 dark:text-red-300">
+                <p className="mt-1 border-l-2 border-ink pl-2 text-xs font-medium text-ink">
                   {errors.description}
                 </p>
               )}
@@ -324,7 +321,7 @@ export function CategoriesSection({
                     type="button"
                     onClick={() => onRequestDeleteCategory(cat)}
                     aria-label={`Hapus kategori ${cat.name}`}
-                    className="rounded border border-hairline bg-canvas p-1.5 text-ink-subtle hover:border-red-500/60 hover:text-red-500"
+                    className="rounded border border-hairline bg-canvas p-1.5 text-ink-subtle hover:border-hairline-strong hover:text-ink"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -600,16 +597,10 @@ export function ProfileSection({ user, role, onLogout }: ProfileSectionProps) {
 // ---------------------------------------------------------------------------
 
 interface SettingsSectionProps {
-  theme: ThemeMode;
-  onToggleTheme: () => void;
   onBackToSite: () => void;
 }
 
-export function SettingsSection({
-  theme,
-  onToggleTheme,
-  onBackToSite,
-}: SettingsSectionProps) {
+export function SettingsSection({ onBackToSite }: SettingsSectionProps) {
   return (
     <div className="space-y-6">
       <div className="border-b border-hairline pb-5">
@@ -622,38 +613,26 @@ export function SettingsSection({
       </div>
 
       <div className="grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2">
-        {/* Preferensi Tema */}
+        {/* Identitas Tema Monolithic Dark Monochrome */}
         <section className="rounded-lg border border-hairline bg-surface p-6">
           <div className="flex items-center gap-2">
-            {theme === 'dark' ? (
-              <Moon className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
-            ) : (
-              <Sun className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
-            )}
+            <ShieldCheck className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-ink">
-              Tampilan &amp; Tema Sistem
+              Sistem Visual Monolithic Dark
             </h2>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-            Admin Panel tersinkronisasi langsung dengan sistem Dark Premium dan
-            Light Mode website utama DaniPih Studio.
+            Website utama dan Admin Panel DaniPih Studio terkunci pada tema
+            gelap monokrom permanen (Canvas #0B0B0B, Surface #151515, Ink
+            #FFFFFF) demi konsistensi identitas studio.
           </p>
-          <div className="mt-4 flex items-center justify-between rounded-md border border-hairline bg-canvas px-4 py-3">
-            <div>
-              <p className="text-xs font-medium text-ink">
-                Tema Aktif: {theme === 'dark' ? 'Dark Premium' : 'Light Mode'}
-              </p>
-              <p className="text-[11px] text-ink-subtle">
-                Tersimpan di preferensi browser Anda.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="rounded-md bg-accent-solid px-3.5 py-2 text-xs font-medium text-accent-contrast hover:bg-accent-hover"
-            >
-              Ganti Tema
-            </button>
+          <div className="mt-4 rounded-md border border-hairline bg-canvas px-4 py-3">
+            <p className="text-xs font-medium text-ink">
+              Status Tema: Monokrom Gelap Permanen
+            </p>
+            <p className="mt-0.5 text-[11px] text-ink-subtle">
+              Design Lock aktif tanpa variasi warna aksen maupun light mode.
+            </p>
           </div>
         </section>
 

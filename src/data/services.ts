@@ -5,9 +5,22 @@ export type ServiceDiagramType =
   | 'ai-pipeline'
   | 'digital-product';
 
+export type ServiceGroupId =
+  | 'digital-experience'
+  | 'brand-visual-design'
+  | 'ai-digital-solutions';
+
+export interface ServiceGroupMeta {
+  id: ServiceGroupId;
+  code: string;
+  title: string;
+  subtitle: string;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;
+  groupId: ServiceGroupId;
   title: string;
   shortDescription: string;
   detailedOverview: string;
@@ -17,10 +30,32 @@ export interface ServiceItem {
   featured?: boolean;
 }
 
+export const SERVICE_GROUPS: ServiceGroupMeta[] = [
+  {
+    id: 'digital-experience',
+    code: 'A',
+    title: 'Digital Experience',
+    subtitle: 'Arsitektur web modern dan sistem antarmuka pengguna yang terstruktur.',
+  },
+  {
+    id: 'brand-visual-design',
+    code: 'B',
+    title: 'Brand & Visual Design',
+    subtitle: 'Identitas visual konsisten yang menegaskan otoritas merek.',
+  },
+  {
+    id: 'ai-digital-solutions',
+    code: 'C',
+    title: 'AI & Digital Solutions',
+    subtitle: 'Alur kerja AI terarah dan pengembangan produk digital yang praktis.',
+  },
+];
+
 export const SERVICES: ServiceItem[] = [
   {
     id: 'website-development',
     number: '01',
+    groupId: 'digital-experience',
     title: 'Pengembangan Website',
     shortDescription:
       'Website perusahaan dan halaman profil produk yang cepat, responsif, dan dibangun dengan HTML semantik serta arsitektur frontend modern.',
@@ -39,6 +74,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'ui-ux-design',
     number: '02',
+    groupId: 'digital-experience',
     title: 'Desain UI/UX',
     shortDescription:
       'Antarmuka pengguna yang terstruktur, wireframe, dan sistem desain terukur yang dirancang demi keterbacaan dan alur interaksi yang jelas.',
@@ -46,7 +82,7 @@ export const SERVICES: ServiceItem[] = [
       'Proses desain kami selalu diawali arsitektur informasi dan alur pengguna nyata sebelum menyempurnakan tipografi, jarak visual, dan state interaktif ke dalam pustaka komponen yang konsisten.',
     deliverables: [
       'Arsitektur informasi & wireframe struktural',
-      'Spesifikasi antarmuka tema gelap maupun terang berpresisi tinggi',
+      'Spesifikasi antarmuka monokrom berpresisi tinggi',
       'Token desain, skala tipografi, dan komponen UI yang dapat dipakai ulang',
       'Prototipe interaktif untuk validasi bersama pemangku kepentingan',
     ],
@@ -57,11 +93,12 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'branding-graphic-design',
     number: '03',
+    groupId: 'brand-visual-design',
     title: 'Branding & Desain Grafis',
     shortDescription:
       'Identitas visual yang konsisten, sistem penggunaan logo, dan aset grafis editorial agar merek mudah dikenali di media digital maupun cetak.',
     detailedOverview:
-      'Kami membangun sistem identitas monokromatik dan korporat modern—menetapkan proporsi simbol, variasi latar gelap/terang, aturan tipografi, serta panduan praktis agar tim dapat menerapkannya secara konsisten.',
+      'Kami membangun sistem identitas monokromatik dan korporat modern—menetapkan proporsi simbol, variasi latar, aturan tipografi, serta panduan praktis agar tim dapat menerapkannya secara konsisten.',
     deliverables: [
       'Sistem identitas visual & variasi lockup logo resmi',
       'Panduan tipografi, token warna, dan tata letak merek',
@@ -74,6 +111,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'ai-prompt-engineering',
     number: '04',
+    groupId: 'ai-digital-solutions',
     title: 'AI & Rekayasa Prompt',
     shortDescription:
       'Arsitektur prompt terstruktur, alur kerja AI dengan kendali manusia, dan cetak biru otomatisasi praktis demi keandalan hasil.',
@@ -91,6 +129,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'digital-products',
     number: '05',
+    groupId: 'ai-digital-solutions',
     title: 'Produk Digital',
     shortDescription:
       'Perangkat lunak fokus, produk mikro frontend, templat desain, dan utilitas web interaktif yang dirancang dari konsep hingga rilis.',
