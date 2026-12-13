@@ -14,19 +14,19 @@ export function ResilientImage({
   alt,
   className = '',
   loading = 'lazy',
-  fallbackLabel = 'DaniPih Studio Visual',
+  fallbackLabel = 'Visual DaniPih Studio',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
-  if (hasError) {
+  if (!src || hasError) {
     return (
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-3 bg-[#151515] border border-[#292929] text-[#B8B8B8] p-6 ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-surface border border-hairline text-ink-secondary p-6 ${className}`}
       >
-        <Layers className="h-6 w-6 text-[#777777]" aria-hidden="true" />
-        <span className="text-xs font-medium tracking-wide text-[#949494] text-center">
+        <Layers className="h-6 w-6 text-ink-muted" aria-hidden="true" />
+        <span className="text-xs font-medium tracking-wide text-ink-subtle text-center">
           {fallbackLabel}
         </span>
       </div>

@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "ProductCategory": {
+      "title": "ProductCategory",
+      "description": "Kategori produk publik dan admin untuk katalog DaniPih Studio.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Nama tampilan kategori produk."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Slug unik ramah URL untuk kategori."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Deskripsi singkat kategori."
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Urutan tampil kategori (0-999)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp pembuatan kategori (serverTimestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp pembaruan terakhir (serverTimestamp)."
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID admin pembuat kategori."
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "description",
+        "displayOrder",
+        "createdAt",
+        "updatedAt",
+        "createdBy"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Entitas produk katalog DaniPih Studio dengan status draft, published, atau archived.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "categoryName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 260
+        },
+        "fullDescription": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 4000
+        },
+        "logoUrl": { "type": "string", "maxLength": 2048 },
+        "coverUrl": { "type": "string", "maxLength": 2048 },
+        "galleryUrls": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 2048 },
+        "websiteUrl": { "type": "string", "maxLength": 2048 },
+        "demoUrl": { "type": "string", "maxLength": 2048 },
+        "documentationUrl": { "type": "string", "maxLength": 2048 },
+        "downloadUrl": { "type": "string", "maxLength": 2048 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "featured": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "name",
+        "slug",
+        "categoryId",
+        "categoryName",
+        "shortDescription",
+        "fullDescription",
+        "logoUrl",
+        "coverUrl",
+        "galleryUrls",
+        "videoUrl",
+        "websiteUrl",
+        "demoUrl",
+        "documentationUrl",
+        "downloadUrl",
+        "status",
+        "featured",
+        "displayOrder",
+        "createdAt",
+        "updatedAt",
+        "createdBy",
+        "updatedBy"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Profil admin privat untuk RBAC DaniPih Studio (PII terisolasi).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "editor"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Catatan audit append-only untuk operasi penting admin katalog.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "product_created",
+            "product_updated",
+            "product_published",
+            "product_unpublished",
+            "product_archived",
+            "product_restored",
+            "product_deleted",
+            "category_created",
+            "category_updated",
+            "category_deleted",
+            "media_uploaded",
+            "media_deleted",
+            "catalog_seeded"
+          ]
+        },
+        "entityType": { "type": "string", "enum": ["product", "category", "media", "system"] },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "entityName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "action",
+        "entityType",
+        "entityId",
+        "entityName",
+        "actorUid",
+        "actorEmail",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Catatan kunjungan halaman dan detail produk tanpa PII untuk analitik admin.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["page_view", "product_view"] },
+        "dateKey": { "type": "string", "pattern": "^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+        "path": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 100 },
+        "sessionHash": { "type": "string", "pattern": "^[a-f0-9]{16,32}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "dateKey", "path", "productId", "productName", "sessionHash", "createdAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Metadata aset media (gambar/video) yang diunggah admin untuk Media Library.",
+      "type": "object",
+      "properties": {
+        "fileName": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "folder": {
+          "type": "string",
+          "enum": ["product-logos", "product-covers", "product-gallery", "product-videos"]
+        },
+        "kind": { "type": "string", "enum": ["image", "video"] },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "sizeBytes": { "type": "number" },
+        "url": { "type": "string", "maxLength": 2048 },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uploadedByEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fileName",
+        "folder",
+        "kind",
+        "mimeType",
+        "sizeBytes",
+        "url",
+        "uploadedBy",
+        "uploadedByEmail",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/productCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ProductCategory" },
+      "description": "Koleksi kategori produk yang dibaca publik dan dikelola oleh admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Koleksi produk katalog; publik hanya boleh membaca status published, admin mengelola seluruh status."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Koleksi profil admin privat untuk kontrol akses berbasis peran (PII terisolasi)."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Log audit append-only untuk perubahan katalog, kategori, dan media oleh admin."
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Event analitik kunjungan halaman & produk bebas PII (write-only publik tervalidasi, read-only admin)."
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Registri Media Library privat admin untuk aset gambar dan video produk."
+    }
+  }
+}

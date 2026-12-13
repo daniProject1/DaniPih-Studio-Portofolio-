@@ -18,6 +18,29 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="/assets/aistudio/01-ikon-app_9dbc48f5.png" />
     <link rel="apple-touch-icon" href="/assets/aistudio/01-ikon-app_9dbc48f5.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('danipih-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#0B0B0B' : '#FFFFFF');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,7 +48,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#0B0B0B] text-white antialiased selection:bg-white selection:text-[#0B0B0B]">
+  <body class="bg-canvas text-ink antialiased selection:bg-accent-solid selection:text-accent-contrast">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

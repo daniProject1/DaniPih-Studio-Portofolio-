@@ -92,21 +92,23 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-b border-[#292929] bg-[#0B0B0B] py-20 sm:py-24 lg:py-28"
+      className="border-b border-hairline bg-surface py-20 transition-colors duration-150 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Kolom Kiri: Saluran Langsung WhatsApp & Email Saja */}
+          {/* Kolom Kiri: Saluran Langsung WhatsApp & Email Saja (tanpa nomor/email terlihat) */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-sm font-medium text-[#949494]">Kontak</p>
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-ink-subtle">
+                Kontak
+              </p>
               <SplitHeading
                 as="h2"
                 id="contact-heading"
                 text="Mulai diskusi proyek bersama DaniPih Studio."
-                className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl"
+                className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl"
               />
-              <p className="mt-4 text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
                 Punya rencana website, sistem desain UI/UX, identitas merek, atau
                 alur kerja AI terapan? Hubungi kami langsung melalui WhatsApp
                 atau Email, atau siapkan ringkasan proyek di samping.
@@ -120,28 +122,28 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   rel="noopener noreferrer"
                   aria-label="Hubungi DaniPih Studio melalui WhatsApp"
                   whileHover={{ y: -3, transition: { duration: 0.18 } }}
-                  className="group block rounded-lg border border-[#292929] bg-[#151515] p-5 transition-colors duration-150 hover:border-[#4A4A4A] hover:bg-[#1A1A1A]"
+                  className="group block rounded-lg border border-hairline bg-canvas p-5 transition-colors duration-150 hover:border-hairline-strong hover:bg-elevated"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#0B0B0B] text-white transition-colors duration-150 group-hover:border-[#4A4A4A]">
+                      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-hairline bg-canvas text-ink transition-colors duration-150 group-hover:border-hairline-strong">
                         <WhatsAppIcon className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-xs font-medium text-[#949494]">
+                        <p className="text-xs font-medium text-ink-subtle">
                           WhatsApp
                         </p>
-                        <p className="mt-0.5 text-base font-semibold tracking-tight text-white">
+                        <p className="mt-0.5 text-base font-semibold tracking-tight text-ink">
                           {CONTACT_CONFIG.whatsappUsername}
                         </p>
                       </div>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#949494] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                      className="h-4 w-4 shrink-0 text-ink-subtle transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mt-3 text-xs text-[#949494]">
+                  <p className="mt-3 text-xs text-ink-subtle">
                     {CONTACT_CONFIG.whatsappDisplayNote}
                   </p>
                 </motion.a>
@@ -150,28 +152,28 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   href={directMailto}
                   aria-label="Kirim email ke DaniPih Studio"
                   whileHover={{ y: -3, transition: { duration: 0.18 } }}
-                  className="group block rounded-lg border border-[#292929] bg-[#151515] p-5 transition-colors duration-150 hover:border-[#4A4A4A] hover:bg-[#1A1A1A]"
+                  className="group block rounded-lg border border-hairline bg-canvas p-5 transition-colors duration-150 hover:border-hairline-strong hover:bg-elevated"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#0B0B0B] text-white transition-colors duration-150 group-hover:border-[#4A4A4A]">
+                      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-hairline bg-canvas text-ink transition-colors duration-150 group-hover:border-hairline-strong">
                         <Mail className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <p className="text-xs font-medium text-[#949494]">
+                        <p className="text-xs font-medium text-ink-subtle">
                           Email
                         </p>
-                        <p className="mt-0.5 text-base font-semibold tracking-tight text-white">
+                        <p className="mt-0.5 text-base font-semibold tracking-tight text-ink">
                           {CONTACT_CONFIG.emailDisplayLabel}
                         </p>
                       </div>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#949494] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                      className="h-4 w-4 shrink-0 text-ink-subtle transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mt-3 text-xs text-[#949494]">
+                  <p className="mt-3 text-xs text-ink-subtle">
                     {CONTACT_CONFIG.emailDisplayNote}
                   </p>
                 </motion.a>
@@ -181,12 +183,12 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
           {/* Kolom Kanan: Penyusun Brief Proyek Murni Frontend */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-lg border border-[#292929] bg-[#151515] p-6 sm:p-8">
-              <div className="border-b border-[#292929] pb-5">
-                <h3 className="text-xl font-semibold tracking-tight text-white">
+            <div className="rounded-lg border border-hairline bg-canvas p-6 sm:p-8">
+              <div className="border-b border-hairline pb-5">
+                <h3 className="text-xl font-semibold tracking-tight text-ink">
                   Siapkan Ringkasan Proyek
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#949494]">
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-subtle">
                   {CONTACT_CONFIG.responseNote}
                 </p>
               </div>
@@ -197,15 +199,15 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   aria-live="polite"
                   className="mt-6 space-y-6"
                 >
-                  <div className="rounded-md border border-[#3A3A3A] bg-[#0B0B0B] p-5">
-                    <p className="text-sm font-semibold text-white">
+                  <div className="rounded-md border border-hairline-strong bg-canvas p-5">
+                    <p className="text-sm font-semibold text-ink">
                       Ringkasan proyek Anda siap dikirim.
                     </p>
-                    <p className="mt-1 text-xs text-[#949494]">
+                    <p className="mt-1 text-xs text-ink-subtle">
                       Pilih saluran di bawah untuk membuka pesan terisi otomatis
                       lewat WhatsApp atau aplikasi Email perangkat Anda.
                     </p>
-                    <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-md border border-[#222222] bg-[#151515] p-4 font-sans text-xs leading-relaxed text-[#E5E5E5]">
+                    <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-md border border-hairline bg-surface p-4 font-sans text-xs leading-relaxed text-ink">
                       {formatBriefText(preparedBrief)}
                     </pre>
                   </div>
@@ -218,7 +220,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-medium text-[#0B0B0B] whitespace-nowrap transition-colors duration-150 hover:bg-[#E5E5E5]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-accent-solid px-5 py-2.5 text-sm font-medium text-accent-contrast whitespace-nowrap transition-colors duration-150 hover:bg-accent-hover"
                     >
                       <WhatsAppIcon className="h-4 w-4" />
                       <span>Kirim via WhatsApp</span>
@@ -228,7 +230,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         CONTACT_CONFIG.emailAddress,
                         preparedBrief
                       )}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-[#292929] bg-[#0B0B0B] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:border-[#4A4A4A] hover:bg-[#222222]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-hairline bg-canvas px-5 py-2.5 text-sm font-medium text-ink whitespace-nowrap transition-colors duration-150 hover:border-hairline-strong hover:bg-elevated"
                     >
                       <Mail className="h-4 w-4" aria-hidden="true" />
                       <span>Kirim via Email</span>
@@ -236,12 +238,12 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-[#292929] bg-[#0B0B0B] px-4 py-2.5 text-sm font-medium text-[#B8B8B8] whitespace-nowrap transition-colors duration-150 hover:border-[#4A4A4A] hover:text-white"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-hairline bg-canvas px-4 py-2.5 text-sm font-medium text-ink-secondary whitespace-nowrap transition-colors duration-150 hover:border-hairline-strong hover:text-ink"
                     >
                       {copiedBrief ? (
                         <>
-                          <Check className="h-4 w-4 text-white" aria-hidden="true" />
-                          <span className="text-white">Ringkasan Tersalin</span>
+                          <Check className="h-4 w-4 text-ink" aria-hidden="true" />
+                          <span className="text-ink">Ringkasan Tersalin</span>
                         </>
                       ) : (
                         <>
@@ -253,7 +255,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <button
                       type="button"
                       onClick={() => setPreparedBrief(null)}
-                      className="inline-flex min-h-[44px] items-center px-3 py-2 text-xs font-medium text-[#949494] underline-offset-4 hover:text-white hover:underline sm:ml-auto"
+                      className="inline-flex min-h-[44px] items-center px-3 py-2 text-xs font-medium text-ink-subtle underline-offset-4 hover:text-ink hover:underline sm:ml-auto"
                     >
                       Ubah detail
                     </button>
@@ -269,7 +271,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-medium text-[#E5E5E5]"
+                        className="block text-xs font-medium text-ink"
                       >
                         Nama Lengkap
                       </label>
@@ -293,13 +295,13 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                           errors.name ? 'contact-name-error' : undefined
                         }
                         placeholder="Budi Santoso"
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-[#292929] bg-[#0B0B0B] px-3.5 py-2.5 text-sm text-white placeholder-[#666666] transition-colors duration-150 focus:border-white focus:outline-none"
+                        className="mt-2 block w-full min-h-[44px] rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 focus:border-ink focus:outline-none"
                       />
                       {errors.name && (
                         <p
                           id="contact-name-error"
                           role="alert"
-                          className="mt-1.5 text-xs text-[#F5B5B5]"
+                          className="mt-1.5 text-xs text-red-600 dark:text-red-300"
                         >
                           {errors.name}
                         </p>
@@ -309,7 +311,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-medium text-[#E5E5E5]"
+                        className="block text-xs font-medium text-ink"
                       >
                         Alamat Email
                       </label>
@@ -333,13 +335,13 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                           errors.email ? 'contact-email-error' : undefined
                         }
                         placeholder="nama@perusahaan.com"
-                        className="mt-2 block w-full min-h-[44px] rounded-md border border-[#292929] bg-[#0B0B0B] px-3.5 py-2.5 text-sm text-white placeholder-[#666666] transition-colors duration-150 focus:border-white focus:outline-none"
+                        className="mt-2 block w-full min-h-[44px] rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 focus:border-ink focus:outline-none"
                       />
                       {errors.email && (
                         <p
                           id="contact-email-error"
                           role="alert"
-                          className="mt-1.5 text-xs text-[#F5B5B5]"
+                          className="mt-1.5 text-xs text-red-600 dark:text-red-300"
                         >
                           {errors.email}
                         </p>
@@ -350,7 +352,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="block text-xs font-medium text-[#E5E5E5]"
+                      className="block text-xs font-medium text-ink"
                     >
                       Bidang Layanan
                     </label>
@@ -371,7 +373,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       aria-describedby={
                         errors.service ? 'contact-service-error' : undefined
                       }
-                      className="mt-2 block w-full min-h-[44px] rounded-md border border-[#292929] bg-[#0B0B0B] px-3.5 py-2.5 text-sm text-white transition-colors duration-150 focus:border-white focus:outline-none"
+                      className="mt-2 block w-full min-h-[44px] rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink transition-colors duration-150 focus:border-ink focus:outline-none"
                     >
                       {SERVICES.map((service) => (
                         <option key={service.id} value={service.title}>
@@ -386,7 +388,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       <p
                         id="contact-service-error"
                         role="alert"
-                        className="mt-1.5 text-xs text-[#F5B5B5]"
+                        className="mt-1.5 text-xs text-red-600 dark:text-red-300"
                       >
                         {errors.service}
                       </p>
@@ -396,7 +398,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-medium text-[#E5E5E5]"
+                      className="block text-xs font-medium text-ink"
                     >
                       Ringkasan Proyek
                     </label>
@@ -419,13 +421,13 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         errors.message ? 'contact-message-error' : undefined
                       }
                       placeholder="Ceritakan tujuan, perkiraan jadwal, dan apa yang ingin Anda bangun..."
-                      className="mt-2 block w-full rounded-md border border-[#292929] bg-[#0B0B0B] px-3.5 py-2.5 text-sm text-white placeholder-[#666666] transition-colors duration-150 focus:border-white focus:outline-none"
+                      className="mt-2 block w-full rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 focus:border-ink focus:outline-none"
                     />
                     {errors.message && (
                       <p
                         id="contact-message-error"
                         role="alert"
-                        className="mt-1.5 text-xs text-[#F5B5B5]"
+                        className="mt-1.5 text-xs text-red-600 dark:text-red-300"
                       >
                         {errors.message}
                       </p>
@@ -433,12 +435,12 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   </div>
 
                   <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-[#949494]">
+                    <p className="text-xs text-ink-subtle">
                       Berjalan penuh di browser Anda. Tanpa penyimpanan server.
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-white px-6 py-3 text-sm font-medium text-[#0B0B0B] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E5E5E5]"
+                      className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-accent-solid px-6 py-3 text-sm font-medium text-accent-contrast whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover"
                     >
                       Siapkan Pesan Proyek
                     </button>

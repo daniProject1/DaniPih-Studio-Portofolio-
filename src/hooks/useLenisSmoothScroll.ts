@@ -26,6 +26,8 @@ export function useLenisSmoothScroll(isLocked: boolean) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.4,
+      prevent: (node) =>
+        Boolean(node.closest('[data-lenis-prevent], [role="dialog"]')),
     });
 
     lenisRef.current = lenis;

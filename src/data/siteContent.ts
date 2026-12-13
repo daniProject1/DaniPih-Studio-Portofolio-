@@ -20,9 +20,10 @@ export interface WhyItem {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'Tentang', href: '#about' },
   { id: 'services', label: 'Layanan', href: '#services' },
+  { id: 'products', label: 'Produk', href: '#products' },
   { id: 'portfolio', label: 'Portofolio', href: '#portfolio' },
   { id: 'process', label: 'Proses', href: '#process' },
-  { id: 'why-danipih', label: 'Keunggulan', href: '#why-danipih' },
+  { id: 'faq', label: 'FAQ', href: '#faq' },
 ];
 
 export const BRAND_INFO = {

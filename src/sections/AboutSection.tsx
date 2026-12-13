@@ -8,24 +8,24 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-b border-[#292929] bg-[#151515] py-20 sm:py-24 lg:py-28"
+      className="border-b border-hairline bg-surface py-20 transition-colors duration-150 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Kolom Kiri: Gambaran Umum, Visi, Misi, Pendekatan */}
-          <div className="lg:col-span-6 space-y-10">
+          {/* Kolom Kiri: Pendekatan Editorial, Visi, Misi & Identitas */}
+          <div className="lg:col-span-6 space-y-9">
             <div>
-              <p className="text-sm font-medium text-[#949494]">
+              <p className="text-sm font-medium text-ink-subtle">
                 {ABOUT_CONTENT.eyebrow}
               </p>
               <SplitHeading
                 as="h2"
                 id="about-heading"
                 text={ABOUT_CONTENT.heading}
-                className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl"
+                className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl"
               />
               <Reveal delay={0.08}>
-                <p className="mt-5 text-base leading-relaxed text-[#B8B8B8]">
+                <p className="mt-5 text-base leading-relaxed text-ink-secondary">
                   {ABOUT_CONTENT.overview}
                 </p>
               </Reveal>
@@ -33,49 +33,51 @@ export function AboutSection() {
 
             <Reveal
               delay={0.1}
-              className="grid grid-cols-1 gap-8 border-t border-[#292929] pt-8 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-6 border-t border-hairline pt-7 sm:grid-cols-2"
             >
               <div>
-                <h3 className="text-sm font-semibold text-white">
+                <h3 className="text-sm font-semibold text-ink">
                   {ABOUT_CONTENT.vision.label}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#B8B8B8]">
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   {ABOUT_CONTENT.vision.statement}
                 </p>
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-white">
+                <h3 className="text-sm font-semibold text-ink">
                   {ABOUT_CONTENT.mission.label}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#B8B8B8]">
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   {ABOUT_CONTENT.mission.statement}
                 </p>
               </div>
             </Reveal>
 
-            <Reveal delay={0.12} className="border-t border-[#292929] pt-8">
-              <h3 className="text-lg font-semibold text-white">
+            <Reveal delay={0.12} className="border-t border-hairline pt-7">
+              <h3 className="text-lg font-semibold text-ink">
                 {ABOUT_CONTENT.approachTitle}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
                 {ABOUT_CONTENT.approachBody}
               </p>
             </Reveal>
 
             {/* Presentasi Identitas Resmi Menggunakan Aset Logo Asli */}
             <Reveal delay={0.14}>
-              <div className="rounded-lg border border-[#292929] bg-[#0B0B0B] p-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#292929] pb-4">
-                  <p className="text-xs font-medium text-[#949494]">
+              <div className="rounded-lg border border-hairline bg-canvas p-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
+                  <p className="text-xs font-medium text-ink-subtle">
                     Tanda Identitas Resmi Studio
                   </p>
-                  <p className="text-xs text-[#949494]">Sistem Merek Monokrom</p>
+                  <p className="text-xs text-ink-subtle">
+                    Sistem Merek Monokrom · Dark &amp; Light
+                  </p>
                 </div>
                 <div className="mt-5 grid grid-cols-3 items-center gap-4">
-                  <div className="col-span-2 flex h-20 items-center justify-center rounded-md border border-[#222222] bg-[#151515] px-4">
+                  <div className="col-span-2 flex h-20 items-center justify-center rounded-md border border-hairline bg-surface px-4">
                     <BrandLogo size="lg" />
                   </div>
-                  <div className="flex h-20 items-center justify-center rounded-md border border-[#292929] bg-[#EDEDED] p-3">
+                  <div className="flex h-20 items-center justify-center rounded-md border border-hairline bg-[#EDEDED] p-3">
                     <img
                       src={BRAND_INFO.logos.appIcon}
                       alt="Ikon aplikasi resmi DaniPih Studio"
@@ -91,30 +93,30 @@ export function AboutSection() {
 
           {/* Kolom Kanan: Filosofi Merek (6 Prinsip Utama) */}
           <Reveal delay={0.08} className="lg:col-span-6">
-            <div className="rounded-lg border border-[#292929] bg-[#0B0B0B] p-6 sm:p-8">
-              <div className="border-b border-[#292929] pb-5">
-                <p className="text-xs font-medium text-[#949494]">
+            <div className="rounded-lg border border-hairline bg-canvas p-6 sm:p-8">
+              <div className="border-b border-hairline pb-5">
+                <p className="text-xs font-medium text-ink-subtle">
                   Filosofi Merek
                 </p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white">
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">
                   Enam prinsip yang memandu setiap pekerjaan.
                 </h3>
               </div>
 
-              <ol className="divide-y divide-[#222222]">
+              <ol className="divide-y divide-hairline">
                 {BRAND_PHILOSOPHY.map((item) => (
                   <li
                     key={item.number}
                     className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-4"
                   >
-                    <span className="font-display text-sm font-semibold text-[#949494] tabular-nums sm:col-span-2">
+                    <span className="font-display text-sm font-semibold text-ink-subtle tabular-nums sm:col-span-2">
                       {item.number}
                     </span>
                     <div className="sm:col-span-10">
-                      <h4 className="text-base font-semibold text-white">
+                      <h4 className="text-base font-semibold text-ink">
                         {item.title}
                       </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#B8B8B8]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                         {item.description}
                       </p>
                     </div>
